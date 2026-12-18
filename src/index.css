@@ -1,0 +1,232 @@
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('./assets/fonts/bricolage-grotesque-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('./assets/fonts/bricolage-grotesque-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('./assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('./assets/fonts/jetbrains-mono-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Tokens sémantiques — le mode sombre reste la valeur par défaut */
+  :root,
+  [data-theme='dark'] {
+    /* Noir + rouge sourd : rouge réservé aux accents, jamais en aplat */
+    --surface: 14 13 13;          /* #0e0d0d fond de page     */
+    --surface-2: 27 25 25;        /* #1b1919 cartes           */
+    --surface-3: 8 7 7;           /* #080707 footer           */
+    --content: 237 233 232;       /* #ede9e8 texte principal  */
+    --content-muted: 199 192 190; /* #c7c0be texte secondaire */
+    --content-faint: 150 142 140; /* #968e8c texte tertiaire  */
+    --border: 255 255 255;
+    --border-strong: 58 52 52;    /* #3a3434 bordures fortes  */
+    --accent: 226 112 112;        /* #e27070 rouge doux       */
+    --accent-2: 184 76 76;        /* #b84c4c rouge profond    */
+    --action: 168 52 52;          /* #a83434 boutons primaires */
+    --on-action: 255 255 255;     /* texte sur fond action */
+    --logo: 0 35 86;              /* #002356 rond du logo (favicon), identique en clair */
+    --on-logo: 255 255 255;
+    --glass: rgba(255, 255, 255, 0.04);
+    --glass-hover: rgba(255, 255, 255, 0.08);
+    --glow: rgba(226, 112, 112, 0.3);   /* halo des points/éléments actifs */
+    --grain: 0.09;                /* opacité max du grain « latent » (décroît au scroll) */
+    --selection: 120 40 40;       /* #782828 sélection de texte */
+    /* Câbles de flux (types de données) */
+    --wire-model: 255 159 90;
+    --wire-clip: 240 200 80;
+    --wire-vae: 255 120 160;
+    --wire-conditioning: 120 200 130;
+    --wire-latent: 190 140 255;
+    --wire-image: 90 170 255;
+    --wire-video: 70 210 220;
+    --wire-mesh: 200 220 100;
+    --wire-neutral: 150 142 140;
+  }
+
+  [data-theme='light'] {
+    --surface: 255 253 250;       /* #fffdfa fond de page     */
+    --surface-2: 242 239 231;     /* #f2efe7 cartes           */
+    --surface-3: 200 183 159;     /* #c8b79f footer (plus sombre, dérivé) */
+    --content: 45 38 34;          /* #2d2622 texte principal  */
+    --content-muted: 74 65 58;    /* #4a413a texte secondaire */
+    --content-faint: 122 112 100; /* #7a7064 texte tertiaire  */
+    --border: 45 38 34;           /* #2d2622 (via /10, /40…)  */
+    --border-strong: 215 201 184; /* #d7c9b8 bordures fortes  */
+    --accent: 197 107 74;         /* #c56b4a terracotta       */
+    --accent-2: 173 86 55;        /* #ad5637 terracotta profond */
+    --action: 45 38 34;           /* #2d2622 boutons primaires */
+    --on-action: 255 253 250;     /* texte sur fond action */
+    --glass: rgba(242, 239, 231, 0.92);
+    --glass-hover: rgba(45, 38, 34, 0.05);
+    --glow: rgba(197, 107, 74, 0.25);   /* halo des points/éléments actifs */
+    --grain: 0.07;
+    --selection: 240 205 188;     /* #f0cdbc */
+    /* Câbles de flux (types de données) */
+    --wire-model: 185 85 15;
+    --wire-clip: 140 105 0;
+    --wire-vae: 190 40 90;
+    --wire-conditioning: 30 120 60;
+    --wire-latent: 110 60 190;
+    --wire-image: 30 90 190;
+    --wire-video: 0 120 135;
+    --wire-mesh: 90 120 10;
+    --wire-neutral: 122 112 100;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Pendant l'intro : pas de défilement */
+  html.intro-on {
+    overflow: hidden;
+    scrollbar-gutter: stable; /* pas de décalage quand la barre de défilement revient */
+  }
+
+  body {
+    @apply bg-surface text-content antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sans text-content;
+  }
+
+  /* Focus visible uniforme, basé sur l'accent du thème */
+  ::selection {
+    background: rgb(var(--selection));
+    color: rgb(var(--content));
+  }
+
+  /* Barre de défilement aux couleurs du thème */
+  html {
+    scrollbar-color: rgb(var(--border-strong)) rgb(var(--surface));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+  
+  .animation-delay-600 {
+    animation-delay: 600ms;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.animate-gradient {
+  animation: gradient 10s linear infinite;
+}
+
+/* ─────────────────────────────────────────────
+   Grain « espace latent » : un bruit fixe sur toute la page.
+   --denoise (0 → 1) est piloté par le scroll (LatentGrain.tsx) :
+   la page se « débruite » au fil de la lecture.
+───────────────────────────────────────────── */
+.latent-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: calc(var(--grain) * (1 - 0.65 * var(--denoise, 0)));
+  mix-blend-mode: overlay;
+}
+
+/* Texture « latente » statique : vignette des projets sans capture */
+.latent-texture {
+  background-image:
+    radial-gradient(120% 90% at 15% 10%, rgb(var(--accent) / 0.18), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 -0.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Curseur d'étapes du Studio : piste remplie jusqu'à la valeur (--pct) */
+.latent-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, rgb(var(--accent)) var(--pct, 0%), rgb(var(--border) / 0.12) var(--pct, 0%));
+  cursor: pointer;
+}
+.latent-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: rgb(var(--surface));
+  border: 2px solid rgb(var(--accent));
+  box-shadow: 0 2px 8px -2px var(--glow);
+}
+.latent-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: rgb(var(--surface));
+  border: 2px solid rgb(var(--accent));
+}
+
+.contact-dialog::backdrop {
+  background: rgb(0 0 0 / 0.55);
+  backdrop-filter: blur(4px);
+}

@@ -1,0 +1,33 @@
+# Dependencies
+node_modules
+
+# Build
+dist
+*.local
+
+
+# IDE
+.vscode
+.idea
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Superpowers working docs (specs/plans) — not part of the site
+docs/superpowers
+
+profil.md
+
+# ComfyUI repo (separate git project, not part of portfolio)
+/COMFYUI/
+
+# Graphify output (knowledge graph, not part of portfolio)
+/graphify-out/
+
+# CV : jamais publié, envoyé par mail sur demande
+/cv/

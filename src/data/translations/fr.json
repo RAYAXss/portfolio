@@ -1,0 +1,451 @@
+{
+  "nav": {
+    "brand": "Quentin C",
+    "about": "À propos",
+    "experience": "Expériences",
+    "skills": "Compétences",
+    "projects": "Projets",
+    "language": "EN",
+    "theme": "Thème",
+    "studio": "Studio IA",
+    "menu": "Aller à une section",
+    "top": "Accueil",
+    "contact": "Contact",
+    "cyber": "Cyber et SI"
+  },
+  "hero": {
+    "name": "Quentin COLPART",
+    "title": "Ingénieur Data · IA · Cybersécurité",
+    "viewProjects": "Voir mes projets",
+    "contactMe": "Me contacter",
+    "scroll": "Défiler",
+    "pitch": "Je relie data, IA et sécurité pour rendre la cyber claire et mesurable.",
+    "facts": [
+      {
+        "label": "Aujourd'hui",
+        "value": "SFR Business",
+        "detail": "Direction Cybersécurité, en alternance"
+      },
+      {
+        "label": "En parallèle",
+        "value": "ESIEA",
+        "detail": "Mastère Cybersécurité"
+      },
+      {
+        "label": "Avant",
+        "value": "AMADEUS, ME3D Graft, AP-HP, EQUANS",
+        "detail": "Data, IA médicale, risques cyber"
+      }
+    ]
+  },
+  "about": {
+    "title": "À propos",
+    "languages": {
+      "title": "Mes langues"
+    },
+    "interests": {
+      "title": "En dehors du travail",
+      "sport": {
+        "title": "Sport",
+        "items": [
+          "Musculation",
+          "Course à pied",
+          "Calisthenics"
+        ]
+      },
+      "art": {
+        "title": "Art",
+        "items": [
+          "Dessin",
+          "Poterie"
+        ]
+      },
+      "tech": {
+        "title": "Technologie",
+        "items": [
+          "Modélisation / Impression 3D",
+          "IA générative (ComfyUI)"
+        ]
+      }
+    },
+    "lead": "J'ai commencé par la cyber, fait un détour par la data et l'IA, puis j'y suis revenu avec de quoi la rendre mesurable.",
+    "chapters": [
+      {
+        "title": "D'où je viens",
+        "text": "J'ai découvert les risques cyber chez EQUANS en 2022. Ensuite, la segmentation d'IRM par IA avec l'AP-HP, la reconstruction 3D en Python en Hongrie, puis le Big Data et le cloud chez AMADEUS.",
+        "note": "Diplôme d'ingénieur EPF"
+      },
+      {
+        "title": "Ce que je fais",
+        "text": "Je suis en alternance à la direction Cybersécurité de SFR Business. J'y travaille sur la conformité NIS2, DORA et ISO 27001, la sécurité dans les projets, la sensibilisation et les dashboards qui permettent de suivre tout ça.",
+        "note": ""
+      },
+      {
+        "title": "Ce que j'apprends",
+        "text": "Le côté technique : vulnérabilités web et applicatives, cryptographie, virologie. Je m'entraîne aussi sur Root-Me.",
+        "note": "Mastère Cybersécurité (CISIS), ESIEA"
+      }
+    ]
+  },
+  "experience": {
+    "title": "Expériences",
+    "viewMore": "Voir tout le détail",
+    "viewLess": "Réduire",
+    "lead": "De la data et du cloud vers la cybersécurité.",
+    "now": "En cours"
+  },
+  "skills": {
+    "title": "Compétences",
+    "groups": [
+      {
+        "id": "grc",
+        "title": "GRC & Conformité",
+        "items": [
+          {
+            "id": "iso27001",
+            "label": "ISO 27001"
+          },
+          {
+            "id": "iso27005",
+            "label": "ISO 27005"
+          },
+          {
+            "id": "nis2",
+            "label": "NIS2"
+          },
+          {
+            "id": "dora",
+            "label": "DORA"
+          },
+          {
+            "id": "risk-analysis",
+            "label": "Analyse de risques"
+          },
+          {
+            "id": "audit-prep",
+            "label": "Préparation d'audit"
+          },
+          {
+            "id": "security-in-projects",
+            "label": "Sécurité dans les projets"
+          },
+          {
+            "id": "awareness",
+            "label": "Sensibilisation"
+          }
+        ],
+        "context": "SFR Business, EQUANS"
+      },
+      {
+        "id": "tech",
+        "title": "Sécurité technique",
+        "items": [
+          {
+            "id": "web-vulns",
+            "label": "Vulnérabilités web"
+          },
+          {
+            "id": "app-vulns",
+            "label": "Vulnérabilités applicatives"
+          },
+          {
+            "id": "crypto",
+            "label": "Cryptographie"
+          },
+          {
+            "id": "virology",
+            "label": "Virologie"
+          },
+          {
+            "id": "ctf",
+            "label": "CTF / RootMe"
+          },
+          {
+            "id": "pentest",
+            "label": "Pentesting"
+          }
+        ],
+        "context": "ESIEA, RootMe, projets perso"
+      },
+      {
+        "id": "data",
+        "title": "Data & Cloud",
+        "items": [
+          {
+            "id": "python",
+            "label": "Python"
+          },
+          {
+            "id": "sql",
+            "label": "SQL"
+          },
+          {
+            "id": "scala",
+            "label": "Scala"
+          },
+          {
+            "id": "powerbi",
+            "label": "Power BI"
+          },
+          {
+            "id": "databricks",
+            "label": "Databricks"
+          },
+          {
+            "id": "aws",
+            "label": "AWS"
+          },
+          {
+            "id": "azure",
+            "label": "Azure"
+          },
+          {
+            "id": "jenkins",
+            "label": "Jenkins"
+          },
+          {
+            "id": "git",
+            "label": "Git/GitHub"
+          }
+        ],
+        "context": "Amadeus, ME3D Graft, AP-HP"
+      },
+      {
+        "id": "pm",
+        "title": "Pilotage",
+        "items": [
+          {
+            "id": "dashboards",
+            "label": "Dashboards de suivi"
+          },
+          {
+            "id": "agile",
+            "label": "Agile/Scrum"
+          },
+          {
+            "id": "jira",
+            "label": "Jira/Trello"
+          },
+          {
+            "id": "specs",
+            "label": "Spécifications"
+          },
+          {
+            "id": "coordination",
+            "label": "Coordination"
+          }
+        ],
+        "context": "Amadeus (Scrum Master), SFR Business"
+      }
+    ],
+    "lead": "Choisissez une compétence : le site vous montre où je l'ai pratiquée."
+  },
+  "projects": {
+    "title": "Projets",
+    "viewCode": "Voir le code",
+    "liveDemo": "Démo en ligne",
+    "viewProfile": "Voir le profil",
+    "inDevelopment": "En développement",
+    "lead": "Projets personnels et projets d'école.",
+    "filters": {
+      "all": "Tous",
+      "cyber": "Cybersécurité",
+      "dev": "Développement",
+      "engineering": "Ingénierie"
+    },
+    "links": {
+      "code": "Voir le code",
+      "demo": "Tester l'application",
+      "report": "Lire le rapport",
+      "profile": "Voir le profil"
+    },
+    "highlights": "Ce que j'ai fait",
+    "stack": "Outils",
+    "noLinks": "Pas de lien public pour ce projet.",
+    "open": "Afficher le détail",
+    "close": "Masquer le détail",
+    "screenshot": "Capture de {title}"
+  },
+  "contact": {
+    "title": "Me contacter",
+    "message": "Un projet, une question, une opportunité ? Écrivez-moi.",
+    "backToTop": "Retour en haut",
+    "requests": {
+      "message": {
+        "label": "M'envoyer un message",
+        "short": "Message",
+        "subject": "Prise de contact",
+        "placeholder": "Pourquoi souhaitez-vous échanger ?"
+      },
+      "meeting": {
+        "label": "Prendre rendez-vous",
+        "short": "Rendez-vous",
+        "subject": "Prise de rendez-vous",
+        "placeholder": "Le sujet et vos disponibilités"
+      },
+      "cv": {
+        "label": "Demander mon CV",
+        "short": "CV",
+        "subject": "Demande de CV",
+        "placeholder": "Votre entreprise, le poste ou le projet concerné"
+      }
+    },
+    "dialog": {
+      "kind": "Motif",
+      "close": "Fermer",
+      "email": "Votre e-mail",
+      "emailPlaceholder": "vous@exemple.fr",
+      "message": "Votre message",
+      "send": "Continuer dans mon appli mail",
+      "privacy": "Votre e-mail sert uniquement à vous répondre.",
+      "sentTitle": "Plus qu'un clic",
+      "sentText": "Votre message est prêt dans votre appli mail : il reste à l'envoyer. Si rien ne s'est ouvert, écrivez-moi à :"
+    }
+  },
+  "footer": {
+    "name": "Quentin Colpart",
+    "role": "Ingénieur Data · IA · Cybersécurité",
+    "builtWith": "Construit avec React + TypeScript"
+  },
+  "intro": {
+    "skip": "Passer l'intro"
+  },
+  "latent": {
+    "alt": "Personnage de mon jeu Guilty Species, généré par IA (texte → image)",
+    "replay": "Rejouer le débruitage"
+  },
+  "studio": {
+    "title": "Studio IA",
+    "lead": "Ce que je construis avec l'IA, en local, sur ma machine.",
+    "scrub": "Étape de débruitage",
+    "scrubHint": "Faites glisser pour revenir dans l'espace latent",
+    "params": "Réglages",
+    "openProject": "Voir le projet Guilty Species",
+    "tabsLabel": "Workflows du studio",
+    "tabs": {
+      "t2i": "Texte → Image",
+      "i2v": "Image → Vidéo",
+      "i3d": "Image → 3D",
+      "models": "Modèles sûrs",
+      "hardware": "CPU et GPU"
+    }
+  },
+  "experienceCarousel": {
+    "skills": "Compétences mobilisées",
+    "open": "Voir le détail",
+    "close": "Fermer l'expérience",
+    "website": "Site de l'entreprise",
+    "missions": "Missions"
+  },
+  "skillsLinks": {
+    "clear": "Tout afficher",
+    "none": "Formation et projets perso"
+  },
+  "projectsUi": {
+    "arc": "Filtrer les projets par type",
+    "close": "Fermer le projet",
+    "count": "{n} projets",
+    "ringHint": "Faites défiler : les projets tournent",
+    "open": "Ouvrir le projet",
+    "prev": "Projet précédent",
+    "next": "Projet suivant"
+  },
+  "certs": {
+    "items": [
+      {
+        "id": "voltaire",
+        "name": "Certificat Voltaire",
+        "domain": "Français écrit",
+        "score": "",
+        "scale": "",
+        "level": "Niveau natif"
+      },
+      {
+        "id": "toeic",
+        "name": "TOEIC",
+        "domain": "Anglais professionnel",
+        "score": "840",
+        "scale": "/ 990",
+        "level": ""
+      }
+    ]
+  },
+  "mesh": {
+    "input": "Image d'entrée",
+    "inputAlt": "Champignon rouge à taches blanches, image d'entrée de la démo",
+    "output": "Rendu 3D (OBJ)",
+    "outputAlt": "Champignon en 3D, à faire tourner",
+    "scrub": "Étape de reconstruction",
+    "scrubHint": "Faites glisser pour revenir aux voxels. Tournez l'objet à la souris ou au doigt.",
+    "replay": "Rejouer la reconstruction",
+    "wire": "Fil de fer",
+    "download": "Télécharger l'OBJ",
+    "simulated": "Reconstruction simulée pour l'explication : aucun modèle n'est exécuté dans la page.",
+    "placeholder": "Objet simple créé pour la démo, pas une sortie de TRELLIS.2.",
+    "unavailable": "La vue 3D n'est pas disponible sur ce navigateur.",
+    "loadError": "La vue 3D n'a pas pu se charger. Rechargez la page pour réessayer."
+  },
+  "legal": {
+    "open": "Mentions légales et confidentialité",
+    "title": "Mentions légales et confidentialité",
+    "close": "Fermer les mentions légales",
+    "updated": "Dernière mise à jour : 18 décembre 2026",
+    "sections": [
+      {
+        "title": "Éditeur",
+        "paragraphs": [
+          "Ce site est le portfolio personnel, non commercial, de Quentin COLPART, qui en est aussi le directeur de la publication. Contact : {email}"
+        ]
+      },
+      {
+        "title": "Hébergement",
+        "paragraphs": [
+          "Le site est hébergé par GitHub Pages : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis."
+        ]
+      },
+      {
+        "title": "Données personnelles",
+        "paragraphs": [
+          "Ce site n'a ni compte, ni publicité, ni mesure d'audience. Je ne collecte aucune donnée sur votre visite.",
+          "Le formulaire de contact n'envoie rien lui-même : il prépare un e-mail dans votre application de messagerie, et c'est vous qui l'envoyez.",
+          "Comme tout hébergeur, GitHub reçoit votre adresse IP quand la page se charge et la conserve pour des raisons de sécurité, selon sa propre politique de confidentialité. Je n'ai pas accès à ces journaux.",
+          "Si vous m'écrivez, votre adresse et votre message arrivent dans ma boîte Gmail (Google). Je m'en sers uniquement pour vous répondre, je ne les transmets à personne et je les supprime sur demande."
+        ]
+      },
+      {
+        "title": "Cookies et stockage local",
+        "paragraphs": [
+          "Le site ne dépose aucun cookie. Votre navigateur garde seulement trois réglages, qui ne me sont jamais envoyés : le thème et la langue si vous les changez, et le fait d'avoir déjà vu l'intro, oublié à la fermeture de l'onglet.",
+          "Vous pouvez les effacer à tout moment en vidant les données du site dans votre navigateur."
+        ]
+      },
+      {
+        "title": "Liens externes",
+        "paragraphs": [
+          "Les liens vers GitHub, LinkedIn, Root-Me, les démos de mes projets ou les sites d'entreprises mènent à des services qui ont leurs propres règles de confidentialité."
+        ]
+      },
+      {
+        "title": "Vos droits",
+        "paragraphs": [
+          "Vous pouvez demander l'accès à vos données, leur rectification ou leur suppression, ou vous opposer à leur utilisation, en écrivant à {email}. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr)."
+        ]
+      }
+    ],
+    "credits": {
+      "title": "Crédits",
+      "other": "Polices : Bricolage Grotesque et JetBrains Mono, sous licence SIL Open Font License. Les noms, marques et logos cités appartiennent à leurs propriétaires et servent uniquement à décrire mon parcours."
+    }
+  },
+  "errors": {
+    "back": "Retour au portfolio",
+    "404": {
+      "title": "Page introuvable",
+      "text": "Cette adresse ne mène nulle part. Le portfolio, lui, est bien là."
+    },
+    "403": {
+      "title": "Accès refusé",
+      "text": "Cette adresse n'est pas ouverte au public. Le reste du portfolio, si."
+    }
+  }
+}

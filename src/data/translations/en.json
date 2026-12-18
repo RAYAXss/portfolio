@@ -1,0 +1,451 @@
+{
+  "nav": {
+    "brand": "Quentin C",
+    "about": "About",
+    "experience": "Experience",
+    "skills": "Skills",
+    "projects": "Projects",
+    "language": "FR",
+    "theme": "Theme",
+    "studio": "AI Studio",
+    "menu": "Go to a section",
+    "top": "Home",
+    "contact": "Contact",
+    "cyber": "Cyber and IT"
+  },
+  "hero": {
+    "name": "Quentin COLPART",
+    "title": "Data · AI · Cybersecurity Engineer",
+    "viewProjects": "View Projects",
+    "contactMe": "Contact Me",
+    "scroll": "Scroll",
+    "pitch": "I connect data, AI and security to make cyber clear and measurable.",
+    "facts": [
+      {
+        "label": "Now",
+        "value": "SFR Business",
+        "detail": "Cybersecurity department, work-study"
+      },
+      {
+        "label": "Alongside",
+        "value": "ESIEA",
+        "detail": "Master's in Cybersecurity"
+      },
+      {
+        "label": "Before",
+        "value": "AMADEUS, ME3D Graft, AP-HP, EQUANS",
+        "detail": "Data, medical AI, cyber risk"
+      }
+    ]
+  },
+  "about": {
+    "title": "About Me",
+    "languages": {
+      "title": "My languages"
+    },
+    "interests": {
+      "title": "Outside work",
+      "sport": {
+        "title": "Sport",
+        "items": [
+          "Weight training",
+          "Running",
+          "Calisthenics"
+        ]
+      },
+      "art": {
+        "title": "Art",
+        "items": [
+          "Drawing",
+          "Pottery"
+        ]
+      },
+      "tech": {
+        "title": "Technology",
+        "items": [
+          "3D Modeling",
+          "Generative AI (ComfyUI)"
+        ]
+      }
+    },
+    "lead": "I started in cyber, took a detour through data and AI, then came back with the tools to make it measurable.",
+    "chapters": [
+      {
+        "title": "Where I come from",
+        "text": "I discovered cyber risk at EQUANS in 2022. Then came AI-based MRI segmentation with the AP-HP hospitals, 3D reconstruction in Python in Hungary, and Big Data and cloud at AMADEUS.",
+        "note": "Engineering degree, EPF"
+      },
+      {
+        "title": "What I do",
+        "text": "I am in a work-study position in SFR Business's Cybersecurity department. I work on NIS2, DORA and ISO 27001 compliance, security in projects, awareness, and the dashboards that keep track of it all.",
+        "note": ""
+      },
+      {
+        "title": "What I am learning",
+        "text": "The technical side: web and application vulnerabilities, cryptography, malware analysis. I also practise on Root-Me.",
+        "note": "Master's in Cybersecurity (CISIS), ESIEA"
+      }
+    ]
+  },
+  "experience": {
+    "title": "Experience",
+    "viewMore": "Show full details",
+    "viewLess": "Show less",
+    "lead": "From data and cloud to cybersecurity.",
+    "now": "Current"
+  },
+  "skills": {
+    "title": "Skills",
+    "groups": [
+      {
+        "id": "grc",
+        "title": "GRC & Compliance",
+        "items": [
+          {
+            "id": "iso27001",
+            "label": "ISO 27001"
+          },
+          {
+            "id": "iso27005",
+            "label": "ISO 27005"
+          },
+          {
+            "id": "nis2",
+            "label": "NIS2"
+          },
+          {
+            "id": "dora",
+            "label": "DORA"
+          },
+          {
+            "id": "risk-analysis",
+            "label": "Risk analysis"
+          },
+          {
+            "id": "audit-prep",
+            "label": "Audit preparation"
+          },
+          {
+            "id": "security-in-projects",
+            "label": "Security in projects"
+          },
+          {
+            "id": "awareness",
+            "label": "Awareness"
+          }
+        ],
+        "context": "SFR Business, EQUANS"
+      },
+      {
+        "id": "tech",
+        "title": "Technical security",
+        "items": [
+          {
+            "id": "web-vulns",
+            "label": "Web vulnerabilities"
+          },
+          {
+            "id": "app-vulns",
+            "label": "Application vulnerabilities"
+          },
+          {
+            "id": "crypto",
+            "label": "Cryptography"
+          },
+          {
+            "id": "virology",
+            "label": "Malware analysis"
+          },
+          {
+            "id": "ctf",
+            "label": "CTF / RootMe"
+          },
+          {
+            "id": "pentest",
+            "label": "Pentesting"
+          }
+        ],
+        "context": "ESIEA, RootMe, side projects"
+      },
+      {
+        "id": "data",
+        "title": "Data & Cloud",
+        "items": [
+          {
+            "id": "python",
+            "label": "Python"
+          },
+          {
+            "id": "sql",
+            "label": "SQL"
+          },
+          {
+            "id": "scala",
+            "label": "Scala"
+          },
+          {
+            "id": "powerbi",
+            "label": "Power BI"
+          },
+          {
+            "id": "databricks",
+            "label": "Databricks"
+          },
+          {
+            "id": "aws",
+            "label": "AWS"
+          },
+          {
+            "id": "azure",
+            "label": "Azure"
+          },
+          {
+            "id": "jenkins",
+            "label": "Jenkins"
+          },
+          {
+            "id": "git",
+            "label": "Git/GitHub"
+          }
+        ],
+        "context": "Amadeus, ME3D Graft, AP-HP"
+      },
+      {
+        "id": "pm",
+        "title": "Delivery",
+        "items": [
+          {
+            "id": "dashboards",
+            "label": "Tracking dashboards"
+          },
+          {
+            "id": "agile",
+            "label": "Agile/Scrum"
+          },
+          {
+            "id": "jira",
+            "label": "Jira/Trello"
+          },
+          {
+            "id": "specs",
+            "label": "Specifications"
+          },
+          {
+            "id": "coordination",
+            "label": "Coordination"
+          }
+        ],
+        "context": "Amadeus (Scrum Master), SFR Business"
+      }
+    ],
+    "lead": "Pick a skill: the site shows you where I used it."
+  },
+  "projects": {
+    "title": "Projects",
+    "viewCode": "View Code",
+    "liveDemo": "Live Demo",
+    "viewProfile": "View Profile",
+    "inDevelopment": "In Development",
+    "lead": "Personal and school projects.",
+    "filters": {
+      "all": "All",
+      "cyber": "Cybersecurity",
+      "dev": "Development",
+      "engineering": "Engineering"
+    },
+    "links": {
+      "code": "View code",
+      "demo": "Try the app",
+      "report": "Read the report",
+      "profile": "View profile"
+    },
+    "highlights": "What I did",
+    "stack": "Tools",
+    "noLinks": "No public link for this project.",
+    "open": "Show details",
+    "close": "Hide details",
+    "screenshot": "Screenshot of {title}"
+  },
+  "contact": {
+    "title": "Get In Touch",
+    "message": "A project, a question, an opportunity? Write to me.",
+    "backToTop": "Back to top",
+    "requests": {
+      "message": {
+        "label": "Send me a message",
+        "short": "Message",
+        "subject": "Getting in touch",
+        "placeholder": "Why would you like to talk?"
+      },
+      "meeting": {
+        "label": "Book a meeting",
+        "short": "Meeting",
+        "subject": "Meeting request",
+        "placeholder": "The topic and your availability"
+      },
+      "cv": {
+        "label": "Request my resume",
+        "short": "Resume",
+        "subject": "Resume request",
+        "placeholder": "Your company, the role or project"
+      }
+    },
+    "dialog": {
+      "kind": "Reason",
+      "close": "Close",
+      "email": "Your email",
+      "emailPlaceholder": "you@example.com",
+      "message": "Your message",
+      "send": "Continue in my mail app",
+      "privacy": "Your email is only used to reply to you.",
+      "sentTitle": "One click left",
+      "sentText": "Your message is ready in your mail app: you just need to send it. If nothing opened, write to me at:"
+    }
+  },
+  "footer": {
+    "name": "Quentin Colpart",
+    "role": "Data · AI · Cybersecurity Engineer",
+    "builtWith": "Built with React + TypeScript"
+  },
+  "intro": {
+    "skip": "Skip intro"
+  },
+  "latent": {
+    "alt": "A character from my game Guilty Species, AI-generated (text → image)",
+    "replay": "Replay the denoising"
+  },
+  "studio": {
+    "title": "AI Studio",
+    "lead": "What I build with AI, locally, on my own machine.",
+    "scrub": "Denoising step",
+    "scrubHint": "Drag to go back into latent space",
+    "params": "Settings",
+    "openProject": "See the Guilty Species project",
+    "tabsLabel": "Studio workflows",
+    "tabs": {
+      "t2i": "Text → Image",
+      "i2v": "Image → Video",
+      "i3d": "Image → 3D",
+      "models": "Safe models",
+      "hardware": "CPU and GPU"
+    }
+  },
+  "experienceCarousel": {
+    "skills": "Skills used",
+    "open": "See details",
+    "close": "Close experience",
+    "website": "Company website",
+    "missions": "Responsibilities"
+  },
+  "skillsLinks": {
+    "clear": "Show all",
+    "none": "Education and personal projects"
+  },
+  "projectsUi": {
+    "arc": "Filter projects by type",
+    "close": "Close project",
+    "count": "{n} projects",
+    "ringHint": "Scroll: the projects turn",
+    "open": "Open project",
+    "prev": "Previous project",
+    "next": "Next project"
+  },
+  "certs": {
+    "items": [
+      {
+        "id": "voltaire",
+        "name": "Certificat Voltaire",
+        "domain": "Written French",
+        "score": "",
+        "scale": "",
+        "level": "Native level"
+      },
+      {
+        "id": "toeic",
+        "name": "TOEIC",
+        "domain": "Professional English",
+        "score": "840",
+        "scale": "/ 990",
+        "level": ""
+      }
+    ]
+  },
+  "mesh": {
+    "input": "Input image",
+    "inputAlt": "Red mushroom with white spots, the demo's input image",
+    "output": "3D render (OBJ)",
+    "outputAlt": "3D mushroom you can rotate",
+    "scrub": "Reconstruction step",
+    "scrubHint": "Drag to go back to the voxels. Rotate the object with your mouse or finger.",
+    "replay": "Replay the reconstruction",
+    "wire": "Wireframe",
+    "download": "Download the OBJ",
+    "simulated": "Simulated reconstruction, for explanation: no model runs in this page.",
+    "placeholder": "Simple object made for the demo, not a TRELLIS.2 output.",
+    "unavailable": "The 3D view is not available in this browser.",
+    "loadError": "The 3D view could not load. Reload the page to try again."
+  },
+  "legal": {
+    "open": "Legal notice and privacy",
+    "title": "Legal notice and privacy",
+    "close": "Close the legal notice",
+    "updated": "Last updated: 18 December 2026",
+    "sections": [
+      {
+        "title": "Publisher",
+        "paragraphs": [
+          "This site is the personal, non-commercial portfolio of Quentin COLPART, who is also its publication director. Contact: {email}"
+        ]
+      },
+      {
+        "title": "Hosting",
+        "paragraphs": [
+          "The site is hosted on GitHub Pages: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States."
+        ]
+      },
+      {
+        "title": "Personal data",
+        "paragraphs": [
+          "This site has no accounts, ads or analytics. I collect no data about your visit.",
+          "The contact form sends nothing itself: it prepares an email in your mail app, and you are the one who sends it.",
+          "Like any host, GitHub receives your IP address when the page loads and keeps it for security reasons, under its own privacy policy. I have no access to those logs.",
+          "If you write to me, your address and message arrive in my Gmail (Google) inbox. I use them only to reply, share them with no one and delete them on request."
+        ]
+      },
+      {
+        "title": "Cookies and local storage",
+        "paragraphs": [
+          "The site sets no cookies. Your browser keeps only three settings, which are never sent to me: the theme and language if you change them, and whether you have already seen the intro, forgotten when you close the tab.",
+          "You can erase them at any time by clearing the site's data in your browser."
+        ]
+      },
+      {
+        "title": "External links",
+        "paragraphs": [
+          "Links to GitHub, LinkedIn, Root-Me, my project demos or company websites lead to services with their own privacy rules."
+        ]
+      },
+      {
+        "title": "Your rights",
+        "paragraphs": [
+          "You can ask to access, correct or delete your data, or object to its use, by writing to {email}. You can also file a complaint with the CNIL, the French data protection authority (cnil.fr)."
+        ]
+      }
+    ],
+    "credits": {
+      "title": "Credits",
+      "other": "Fonts: Bricolage Grotesque and JetBrains Mono, under the SIL Open Font License. Names, trademarks and logos belong to their owners and are only used to describe my background."
+    }
+  },
+  "errors": {
+    "back": "Back to the portfolio",
+    "404": {
+      "title": "Page not found",
+      "text": "This address leads nowhere. The portfolio is right here, though."
+    },
+    "403": {
+      "title": "Access denied",
+      "text": "This address is not open to the public. The rest of the portfolio is."
+    }
+  }
+}

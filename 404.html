@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- GitHub Pages sert cette page (dist/404.html) pour toute adresse inconnue sous /portfolio/ -->
+    <script>
+      // Fichiers techniques absents : retour direct au portfolio
+      if (/\/(robots\.txt|sitemap\.xml|humans\.txt)\/?$/i.test(location.pathname)) location.replace('%BASE_URL%');
+    </script>
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>404 · Quentin C</title>
+    <script>
+      // Même thème que l'accueil avant le premier rendu (pas de flash)
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('preferred-theme'); } catch (e) { /* stockage bloqué */ }
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.style.colorScheme = t;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript><a href="%BASE_URL%">404 · Retour au portfolio / Back to the portfolio</a></noscript>
+    <script type="module" src="/src/error.tsx"></script>
+  </body>
+</html>
