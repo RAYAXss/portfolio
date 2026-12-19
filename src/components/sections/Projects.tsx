@@ -210,11 +210,9 @@ const FanCard: React.FC<{
  */
 const ProjectFan: React.FC<{
   projects: Project[];
-  /** Nombre total de projets : fixe la hauteur de la piste, pour que filtrer ne fasse pas sauter la page */
-  total: number;
   header: React.ReactNode;
   onOpen: (p: Project, el: HTMLButtonElement) => void;
-}> = ({ projects, total, header, onOpen }) => {
+}> = ({ projects, header, onOpen }) => {
   const { t } = useLanguage();
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
@@ -271,8 +269,8 @@ const ProjectFan: React.FC<{
     'w-11 h-11 inline-flex items-center justify-center rounded-full border border-border-strong text-content-muted hover:border-accent hover:text-accent transition-colors disabled:opacity-30 disabled:pointer-events-none';
 
   return (
-    <div ref={trackRef} style={{ height: `${100 + Math.max(total - 1, 0) * 24}vh` }} className="relative -mt-16 lg:mt-0">
-      <div className="sticky top-0 h-[100svh] flex flex-col justify-center overflow-hidden pt-16">
+    <div ref={trackRef} style={{ height: `${100 + Math.max(n - 1, 0) * 24}vh` }} className="relative">
+      <div className="sticky top-0 h-[100svh] flex flex-col justify-center overflow-hidden lg:pt-16">
         <div className="max-w-7xl w-full mx-auto px-5 sm:px-8 lg:px-12">
           {/* En-tête + filtre épinglés avec les cartes (grand écran) */}
           <div className="hidden lg:block">{header}</div>
@@ -413,7 +411,7 @@ const Projects: React.FC = () => {
       {/* Petits écrans et grille : en-tête au-dessus ; grand écran : épinglé avec la roue */}
       <div className={`max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 ${flat ? '' : 'lg:hidden'}`}>{header}</div>
 
-      {flat ? <ProjectGrid projects={visible} onOpen={onOpen} /> : <ProjectFan projects={visible} total={projects.length} header={header} onOpen={onOpen} />}
+      {flat ? <ProjectGrid projects={visible} onOpen={onOpen} /> : <ProjectFan projects={visible} header={header} onOpen={onOpen} />}
 
       <AnimatePresence>
         {open && (

@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Globe } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Globe, X } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { useParcours } from '../../hooks/useParcours';
@@ -147,7 +147,18 @@ const Experience: React.FC = () => {
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 lg:grid lg:grid-cols-[21rem_minmax(0,1fr)] lg:gap-x-16">
         {/* Titre, épinglé sur grand écran avec l'année en cours de lecture */}
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <SectionHeader title={t.experience.title} lead={t.experience.lead} wire={false} className="!mb-8" />
+          <SectionHeader title={t.experience.title} lead={t.experience.lead} wire={false} className="!mb-5" />
+          {/* Filtre actif (choisi depuis une compétence) : visible ici aussi, pour pouvoir l'effacer sans remonter à Skills */}
+          {skill && (
+            <button
+              type="button"
+              onClick={() => setSkill(null)}
+              className="mb-6 inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-full border border-accent/40 bg-accent/10 text-sm text-accent hover:bg-accent/20 transition-colors"
+            >
+              {skillLabels.get(skill) ?? skill}
+              <X className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          )}
           <div className="hidden lg:block overflow-hidden" aria-hidden="true">
             <motion.span
               key={year}

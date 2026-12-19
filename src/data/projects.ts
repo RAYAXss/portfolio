@@ -103,6 +103,16 @@ const base: ProjectBase[] = [
     links: [{ kind: 'code', url: 'https://github.com/RAYAXss/local_watermark' }],
   },
   {
+    id: 'drawing-overlay',
+    category: 'dev',
+    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'WebRTC', 'Canvas API'],
+    images: [img('drawing-overlay.png')],
+    links: [
+      { kind: 'demo', url: 'https://drawing-overlay.vercel.app' },
+      { kind: 'code', url: 'https://github.com/RAYAXss/drawing-overlay' },
+    ],
+  },
+  {
     id: 'hip-prosthesis',
     category: 'engineering',
     techStack: [],
@@ -225,6 +235,18 @@ const textFR: Record<string, ProjectText> = {
       'Aplatissement du PDF (pdf-lib) pour rendre le filigrane impossible à retirer',
       'Outil de rédaction « boîte noire » qui détruit les pixels sous la zone sélectionnée, avec annotation (stylo, surligneur, texte) et annulation',
       'Glisser-déposer, PDF multi-pages avec navigation, jusqu’à 50 Mo',
+    ],
+    context: 'Projet personnel',
+  },
+  'drawing-overlay': {
+    title: 'Drawing Overlay',
+    summary: 'Dessiner en calquant un modèle affiché en transparence sur le flux de la caméra.',
+    description:
+      "Application web qui superpose une image de référence, semi-transparente, au-dessus du flux vidéo de la caméra : poser une feuille (ou une tablette) devant soi et dessiner par-dessus le modèle comme sur une table lumineuse, sans imprimante ni calque physique.",
+    highlights: [
+      'Flux caméra en arrière-plan (WebRTC), avec choix et bascule entre caméras disponibles',
+      'Import d’image de référence, réglages d’opacité et de taille superposés en direct',
+      'Dessin au doigt/souris par-dessus (trait, gomme, annulation), préférences sauvegardées en local',
     ],
     context: 'Projet personnel',
   },
@@ -373,6 +395,18 @@ const textEN: Record<string, ProjectText> = {
       'PDF flattening (pdf-lib) to make the watermark impossible to remove',
       'A "black box" redaction tool that destroys the pixels under the selected area, plus annotation (pen, highlighter, text) and undo',
       'Drag-and-drop, multi-page PDF navigation, up to 50 MB',
+    ],
+    context: 'Personal project',
+  },
+  'drawing-overlay': {
+    title: 'Drawing Overlay',
+    summary: 'Draw by tracing a reference image shown transparently over the camera feed.',
+    description:
+      'A web app that overlays a semi-transparent reference image on top of the live camera feed: set a sheet of paper (or a tablet) in front of you and draw over the model as on a light box, no printer or physical tracing paper needed.',
+    highlights: [
+      'Camera feed as background (WebRTC), with camera selection and switching',
+      'Reference image import, with opacity and size adjusted live over the feed',
+      'Finger/mouse drawing on top (stroke, eraser, undo), preferences saved locally',
     ],
     context: 'Personal project',
   },

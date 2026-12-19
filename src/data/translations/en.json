@@ -184,6 +184,10 @@
             "label": "Scala"
           },
           {
+            "id": "spark",
+            "label": "Spark"
+          },
+          {
             "id": "powerbi",
             "label": "Power BI"
           },
