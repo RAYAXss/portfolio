@@ -68,7 +68,7 @@
         ]
       }
     },
-    "lead": "J'ai commencé par la cyber, fait un détour par la data et l'IA, puis j'y suis revenu avec de quoi la rendre mesurable.",
+    "lead": "Ingénieur data & IA, aujourd'hui en cybersécurité.",
     "chapters": [
       {
         "title": "D'où je viens",
@@ -91,7 +91,7 @@
     "title": "Expériences",
     "viewMore": "Voir tout le détail",
     "viewLess": "Réduire",
-    "lead": "De la data et du cloud vers la cybersécurité.",
+    "lead": "Data, intelligence artificielle et cybersécurité.",
     "now": "En cours"
   },
   "skills": {
@@ -182,6 +182,10 @@
           {
             "id": "scala",
             "label": "Scala"
+          },
+          {
+            "id": "spark",
+            "label": "Spark"
           },
           {
             "id": "powerbi",

@@ -1,4 +1,4 @@
-# Portfolio - Quentin COLPART
+# Portfolio
 
 Personal portfolio built with React + TypeScript + Vite + Tailwind CSS + Framer Motion.
 
@@ -6,9 +6,8 @@ Personal portfolio built with React + TypeScript + Vite + Tailwind CSS + Framer 
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/RAYAXss/portfolio.git
+git clone <repository-url>
 cd portfolio
-git checkout portfolio-redesign
 ```
 
 ### 2. Install dependencies
@@ -67,7 +66,7 @@ public/
 └── images/                 # ← Add your images here
     ├── profile.jpg
     ├── fond.jpg
-    ├── pp_solutec.jpg
+    ├── pp_example.jpg
     └── favicon.ico         (already present)
 ```
 

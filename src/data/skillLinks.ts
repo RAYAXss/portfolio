@@ -25,12 +25,13 @@ export const skillExperiences: Record<string, number[]> = {
   pentest: [],
   // Data & cloud
   python: [2, 3],
-  sql: [],
-  scala: [],
+  sql: [1],
+  scala: [1],
+  spark: [1],
   powerbi: [4],
   databricks: [1],
   aws: [1],
-  azure: [],
+  azure: [1],
   jenkins: [1],
   git: [],
   // Pilotage

@@ -68,7 +68,7 @@
         ]
       }
     },
-    "lead": "I started in cyber, took a detour through data and AI, then came back with the tools to make it measurable.",
+    "lead": "Data & AI engineer, now in cybersecurity.",
     "chapters": [
       {
         "title": "Where I come from",
@@ -91,7 +91,7 @@
     "title": "Experience",
     "viewMore": "Show full details",
     "viewLess": "Show less",
-    "lead": "From data and cloud to cybersecurity.",
+    "lead": "Data, artificial intelligence and cybersecurity.",
     "now": "Current"
   },
   "skills": {
@@ -182,6 +182,10 @@
           {
             "id": "scala",
             "label": "Scala"
+          },
+          {
+            "id": "spark",
+            "label": "Spark"
           },
           {
             "id": "powerbi",
