@@ -184,7 +184,7 @@ const Experience: React.FC = () => {
                 ref={(el) => {
                   rowRefs.current[i] = el;
                 }}
-                className={`group relative border-b border-border/10 py-8 lg:py-10 transition-opacity duration-500 ${lit === false ? 'opacity-40' : ''}`}
+                className="group relative border-b border-border/10 py-8 lg:py-10"
               >
                 {/* Repère : expérience liée à la compétence choisie */}
                 {lit && <span className="absolute -left-3 sm:-left-5 top-8 bottom-8 w-0.5 rounded-full bg-accent" aria-hidden="true" />}

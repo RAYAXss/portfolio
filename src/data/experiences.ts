@@ -33,7 +33,7 @@ const experiencesFR: ExperienceText[] = [
   {
     id: 1,
     title: "Ingénieur d'études PDA",
-    company: "AMADEUS (EEKEM)",
+    company: "EEKEM (AMADEUS)",
     period: "Juillet 2025 - Septembre 2026",
     contractType: "CDI",
     description: "Product Definition Analyst - Business/Data Analyst dans un environnement Big Data et cloud.",
@@ -112,7 +112,7 @@ const experiencesEN: ExperienceText[] = [
   {
     id: 1,
     title: "Product Definition Analyst Engineer",
-    company: "AMADEUS (EEKEM)",
+    company: "EEKEM (AMADEUS)",
     period: "July 2025 - September 2026",
     contractType: "Full-time",
     description: "Product Definition Analyst - Business/Data Analyst in Big Data and cloud environment.",
