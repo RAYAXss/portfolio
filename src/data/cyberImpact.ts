@@ -20,6 +20,7 @@ interface CyberImpact {
   title: string;
   lead: string;
   shifts: { id: 'crypto' | 'attack-models' | 'accessibility'; title: string; text: string }[];
+  defense: string;
   newsletter: CyberNewsletter;
 }
 
@@ -43,6 +44,7 @@ const fr: CyberImpact = {
       text: "Des modèles ouverts, peu coûteux à faire tourner, rendent certaines attaques plus simples à automatiser. Ce n'est pas qu'elles étaient rares hier et courantes aujourd'hui : c'est que le coût d'entrée baisse progressivement, pour des acteurs de plus en plus variés.",
     },
   ],
+  defense: "Côté défense, le même mouvement joue aussi dans l'autre sens : détection d'anomalies, tri des alertes, résumé d'incidents. Les mêmes modèles qui abaissent le coût d'une attaque abaissent aussi celui d'une veille sérieuse, et c'est tout l'objet de la newsletter ci-dessous.",
   newsletter: {
     label: 'Veille IA & Cyber',
     tagline: 'Actualité quotidienne, triée et archivée automatiquement.',
@@ -73,6 +75,7 @@ const en: CyberImpact = {
       text: "Open models that are cheap to run make certain attacks easier to automate. It isn't that they were rare yesterday and common today overnight: the barrier to entry has been dropping gradually, for an increasingly varied set of actors.",
     },
   ],
+  defense: "On the defense side, the same shift runs the other way too: anomaly detection, alert triage, incident summaries. The same models that lower the cost of an attack also lower the cost of serious monitoring, which is exactly what the newsletter below is about.",
   newsletter: {
     label: 'AI & Cyber Watch',
     tagline: 'Daily news, sorted and archived automatically.',

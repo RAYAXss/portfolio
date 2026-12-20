@@ -329,10 +329,12 @@
     "tabs": {
       "t2i": "Texte → Image",
       "i2v": "Image → Vidéo",
-      "i3d": "Image → 3D",
-      "models": "Modèles sûrs",
-      "hardware": "CPU et GPU"
-    }
+      "i3d": "Image → 3D"
+    },
+    "hardwareCta": "Quel modèle pour ma machine ?"
+  },
+  "hardwarePage": {
+    "back": "Retour au portfolio"
   },
   "experienceCarousel": {
     "skills": "Compétences mobilisées",
@@ -398,7 +400,7 @@
       {
         "title": "Éditeur",
         "paragraphs": [
-          "Ce site est le portfolio personnel, non commercial, de Quentin COLPART, qui en est aussi le directeur de la publication. Contact : {email}"
+          "Ce site est le portfolio personnel, non commercial, de Quentin COLPART, qui en est aussi le directeur de la publication. Contact : via le formulaire de contact de ce site."
         ]
       },
       {
@@ -432,7 +434,7 @@
       {
         "title": "Vos droits",
         "paragraphs": [
-          "Vous pouvez demander l'accès à vos données, leur rectification ou leur suppression, ou vous opposer à leur utilisation, en écrivant à {email}. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr)."
+          "Vous pouvez demander l'accès à vos données, leur rectification ou leur suppression, ou vous opposer à leur utilisation, via le formulaire de contact de ce site. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr)."
         ]
       }
     ],

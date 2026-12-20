@@ -1,6 +1,5 @@
 import React from 'react';
 import { useLanguage } from '../../hooks/useLanguage';
-import { EMAIL } from '../../data/contact';
 import SidePanel from '../ui/SidePanel';
 
 /*
@@ -8,21 +7,6 @@ import SidePanel from '../ui/SidePanel';
  * Les textes décrivent ce que le site fait vraiment : les mettre à jour (t.legal)
  * si on ajoute une mesure d'audience, un formulaire, un cookie ou un service tiers.
  */
-
-const linkClass = 'text-accent underline underline-offset-2 hover:opacity-80';
-
-/** Remplace {email} par un lien mailto */
-const withEmail = (text: string) =>
-  text.split('{email}').map((part, i) => (
-    <React.Fragment key={i}>
-      {i > 0 && (
-        <a href={`mailto:${EMAIL}`} className={linkClass}>
-          {EMAIL}
-        </a>
-      )}
-      {part}
-    </React.Fragment>
-  ));
 
 const LegalPanel: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   const { t } = useLanguage();
@@ -39,7 +23,7 @@ const LegalPanel: React.FC<{ onClose: () => void }> = ({ onClose }) => {
           <h3 className="font-display text-xl font-semibold text-content">{section.title}</h3>
           {section.paragraphs.map((p) => (
             <p key={p} className="mt-3 text-sm text-content-muted leading-relaxed max-w-[65ch]">
-              {withEmail(p)}
+              {p}
             </p>
           ))}
         </section>

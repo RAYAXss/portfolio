@@ -1,4 +1,6 @@
 import React, { Suspense, lazy, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Cpu } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { getComfyUIWorkflows } from '../../data/comfyui';
@@ -10,8 +12,6 @@ import ErrorBoundary from '../ui/ErrorBoundary';
 import SectionHeader from '../ui/SectionHeader';
 import LatentReveal from '../generative/LatentReveal';
 import NodeFlow from '../studio/NodeFlow';
-import SafeModels from '../studio/SafeModels';
-import HardwareGuide from '../studio/HardwareGuide';
 
 // three.js uniquement quand l'onglet 3D est ouvert
 const MeshReveal = lazy(() => import('../generative/MeshReveal'));
@@ -229,14 +229,24 @@ const Studio: React.FC = () => {
     { id: 't2i', label: t.studio.tabs.t2i, panel: <TextToImage workflow={t2i} /> },
     { id: 'i2v', label: t.studio.tabs.i2v, panel: <Intro workflow={i2v} /> },
     { id: 'i3d', label: t.studio.tabs.i3d, panel: <ImageTo3D workflow={i3d} /> },
-    { id: 'models', label: t.studio.tabs.models, panel: <SafeModels /> },
-    { id: 'hardware', label: t.studio.tabs.hardware, panel: <HardwareGuide /> },
   ];
 
   return (
     <section id="studio" className="py-24">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <SectionHeader title={t.studio.title} lead={t.studio.lead} />
+        <SectionHeader
+          title={t.studio.title}
+          lead={t.studio.lead}
+          aside={
+            <Link
+              to="/materiel"
+              className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full border border-border-strong text-sm text-content shrink-0 hover:border-accent hover:text-accent transition-colors"
+            >
+              <Cpu className="w-4 h-4" aria-hidden="true" />
+              {t.studio.hardwareCta}
+            </Link>
+          }
+        />
         <Tabs param="studio" ariaLabel={t.studio.tabsLabel} items={tabs}>
           {(id) => tabs.find((tab) => tab.id === id)?.panel}
         </Tabs>

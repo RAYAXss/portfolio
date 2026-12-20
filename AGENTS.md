@@ -42,12 +42,12 @@ src/
 │   └── translations/fr.json · en.json   # textes UI (compétences {id,label}, certifications, intro, studio…)
 ├── types/                           # interfaces (project, experience, comfyui, language)
 ├── assets/fonts/                    # Bricolage Grotesque (display) + JetBrains Mono (données), auto-hébergées
-├── pages/                           # HomePage (page unique, les autres adresses y ramènent) · ErrorPage (404, et 403 pour les adresses sensibles ; pas de robots.txt : il ramène à l'accueil)
+├── pages/                           # HomePage (page unique, les autres adresses y ramènent) · HardwarePage (/materiel, seule page à part : « quel modèle pour ma machine », lien en haut à droite du Studio IA) · ErrorPage (404, et 403 pour les adresses sensibles ; pas de robots.txt : il ramène à l'accueil)
 └── components/
     ├── layout/      Navigation.tsx · SectionMenu.tsx (menu des sections + fenêtre de contact) · Footer.tsx · LegalPanel.tsx (mentions légales, confidentialité, crédits : à tenir à jour si un service tiers, cookie ou formulaire est ajouté) · Intro.tsx (le logo Q s'écrit puis rejoint la barre du haut, 1×/session) · LatentGrain.tsx (grain qui se « débruite » au scroll)
     ├── sections/    Hero · About · Skills · Experience (liste au scroll, année épinglée + détail ; jamais de lieu ni de photo de site) · Projects (filtre + roue verticale de cartes au scroll) · Studio (hub IA à onglets : t2i, i2v, i3d, modèles sûrs, CPU/GPU) · Cyber (impact sur le SI, avant/maintenant) · Contact
     ├── generative/  LatentReveal.tsx (débruitage simulé d'une vraie image, canvas 2D) · MeshReveal.tsx (OBJ : bruit → voxels → mesh, three.js, en lazy)
-    ├── studio/      NodeFlow.tsx (workflow en 4-5 nœuds, sans interaction) · SafeModels.tsx · HardwareGuide.tsx (onglets du Studio)
+    ├── studio/      NodeFlow.tsx (workflow en 4-5 nœuds, sans interaction) · HardwareGuide.tsx (contenu de /materiel)
     ├── ui/          Button · Logo (tracé dans data/logo.ts) · SectionHeader · FilterPills (filtre compact) · SidePanel (panneau modal depuis la droite) · ContactDialog (fenêtre de contact) · ErrorBoundary (à mettre autour de tout composant `lazy` : sinon un fichier introuvable efface la page) · Tabs (onglets ?param=) · LanguageToggle · ThemeToggle
     ├── three/       cssColor.ts (lecture des tokens CSS)
     └── reactbits/   SplitText · SpotlightCard
