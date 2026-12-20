@@ -43,11 +43,21 @@ const Cyber: React.FC = () => {
                   <Icon className="w-5 h-5 md:mt-1 shrink-0 text-accent" aria-hidden="true" />
                   {s.title}
                 </h3>
-                <p className="text-content-muted leading-relaxed max-w-[62ch]">{s.text}</p>
+                <p className="text-content-muted leading-relaxed">{s.text}</p>
               </motion.li>
             );
           })}
         </ul>
+
+        <motion.p
+          initial={reduced ? false : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.6, ease: EASE }}
+          className="mt-8 text-content-muted leading-relaxed"
+        >
+          {c.defense}
+        </motion.p>
 
         <motion.a
           href={c.newsletter.url}

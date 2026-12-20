@@ -329,10 +329,12 @@
     "tabs": {
       "t2i": "Text → Image",
       "i2v": "Image → Video",
-      "i3d": "Image → 3D",
-      "models": "Safe models",
-      "hardware": "CPU and GPU"
-    }
+      "i3d": "Image → 3D"
+    },
+    "hardwareCta": "Which model for my machine?"
+  },
+  "hardwarePage": {
+    "back": "Back to the portfolio"
   },
   "experienceCarousel": {
     "skills": "Skills used",
@@ -398,7 +400,7 @@
       {
         "title": "Publisher",
         "paragraphs": [
-          "This site is the personal, non-commercial portfolio of Quentin COLPART, who is also its publication director. Contact: {email}"
+          "This site is the personal, non-commercial portfolio of Quentin COLPART, who is also its publication director. Contact: via this site's contact form."
         ]
       },
       {
@@ -432,7 +434,7 @@
       {
         "title": "Your rights",
         "paragraphs": [
-          "You can ask to access, correct or delete your data, or object to its use, by writing to {email}. You can also file a complaint with the CNIL, the French data protection authority (cnil.fr)."
+          "You can ask to access, correct or delete your data, or object to its use, via this site's contact form. You can also file a complaint with the CNIL, the French data protection authority (cnil.fr)."
         ]
       }
     ],

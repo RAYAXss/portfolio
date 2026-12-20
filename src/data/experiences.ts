@@ -16,7 +16,7 @@ const common: Record<number, Pick<Experience, 'start' | 'end' | 'website'>> = {
 const experiencesFR: ExperienceText[] = [
   {
     id: 5,
-    title: "Alternant Cybersécurité — Direction SSI",
+    title: "Alternant Cybersécurité, Direction SSI",
     company: "SFR Business",
     period: "Octobre 2026 - Aujourd'hui",
     contractType: "Alternance",
@@ -95,7 +95,7 @@ const experiencesFR: ExperienceText[] = [
 const experiencesEN: ExperienceText[] = [
   {
     id: 5,
-    title: "Cybersecurity Work-Study — Information Security Department",
+    title: "Cybersecurity Work-Study, Information Security Department",
     company: "SFR Business",
     period: "October 2026 - Present",
     contractType: "Work-study",
