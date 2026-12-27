@@ -20,7 +20,7 @@ import SidePanel from '../ui/SidePanel';
    posées sur une roue verticale qui tourne au rythme du défilement (section collante).
    Son axe est à droite : les cartes, toujours droites, montent en s'éloignant du texte,
    qui n'est jamais recouvert. Changer de filtre mélange les cartes en pile avant de les redéployer.
-   La carte de face s'ouvre dans un panneau qui glisse depuis la droite.
+   La carte de face s'ouvre dans un panneau qui glisse depuis la droite (texte seul : l'image est déjà sur la carte).
    Reduced motion : grille simple, sans anneau ni section collante.
 ───────────────────────────────────────────── */
 
@@ -100,30 +100,9 @@ const Domains: React.FC<{ project: Project; className?: string }> = ({ project, 
 
 const ProjectDetail: React.FC<{ project: Project }> = ({ project }) => {
   const { t } = useLanguage();
-  const [shown, setShown] = useState(0);
-  const image = project.images[shown];
 
   return (
     <div>
-      {project.images.length > 1 && (
-        <div className="flex gap-2 mb-6">
-          {project.images.map((src, i) => (
-            <button
-              key={src}
-              type="button"
-              onClick={() => setShown(i)}
-              aria-pressed={i === shown}
-              className={`w-16 h-11 rounded-md overflow-hidden border ${i === shown ? 'border-accent' : 'border-border/10 opacity-70 hover:opacity-100'}`}
-            >
-              <img src={src} alt="" className="w-full h-full object-cover object-top" />
-            </button>
-          ))}
-        </div>
-      )}
-      {image && shown > 0 && (
-        <img src={image} alt={t.projects.screenshot.replace('{title}', project.title)} className="w-full rounded-lg mb-6 border border-border/10" />
-      )}
-
       <p className="text-content-muted leading-relaxed">{project.description}</p>
 
       {project.highlights.length > 0 && (
@@ -534,8 +513,7 @@ const Projects: React.FC = () => {
       <AnimatePresence>
         {open && (
           <SidePanel key={open.id} labelledBy={`panel-title-${open.id}`} closeLabel={t.projectsUi.close} onClose={close}>
-            <Thumb project={open} className="w-full aspect-[16/10] rounded-xl border border-border/10" />
-            <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
               <span className="text-content-faint">{open.context}</span>
               {open.status && <span className="px-2 py-0.5 rounded border border-accent/40 text-accent text-xs">{open.status}</span>}
             </div>

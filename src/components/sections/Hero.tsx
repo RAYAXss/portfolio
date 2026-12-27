@@ -12,7 +12,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 /* ─────────────────────────────────────────────
    Hero typographique, aligné à gauche : le nom sur toute la largeur et, dans le même titre,
-   le métier (GRC), dont le sigle se déplie en toutes lettres pour qui ne le connaît pas.
+   le métier (GRC).
    Puis à gauche une phrase et les actions, à droite trois repères
    (où je suis, ce que j'étudie, où je suis passé). Pas d'image ni de décor.
 ───────────────────────────────────────────── */
@@ -35,26 +35,6 @@ const MaskLine: React.FC<{ children: React.ReactNode; delay: number; show: boole
       {children}
     </motion.span>
   </span>
-);
-
-/** G·R·C : les initiales arrivent serrées, puis chaque mot se déplie derrière la sienne */
-const Acronym: React.FC<{ words: string[]; show: boolean; reduced: boolean }> = ({ words, show, reduced }) => (
-  <p className="mt-3 flex flex-wrap font-display text-lg sm:text-2xl font-medium tracking-[-0.01em] text-content-muted" aria-label={words.join(', ')}>
-    {words.map((word, i) => (
-      <span key={word} className="inline-flex" aria-hidden="true">
-        <span className="font-extrabold text-accent">{word[0]}</span>
-        <motion.span
-          className="overflow-hidden whitespace-pre"
-          initial={reduced ? false : { width: 0, opacity: 0 }}
-          animate={show ? { width: 'auto', opacity: 1 } : undefined}
-          transition={{ duration: 0.8, delay: 1 + i * 0.14, ease: EASE }}
-        >
-          {word.slice(1)}
-          {i < words.length - 1 && '   '}
-        </motion.span>
-      </span>
-    ))}
-  </p>
 );
 
 const socials = [
@@ -97,9 +77,6 @@ const Hero: React.FC = () => {
             </MaskLine>
           </span>
         </h1>
-        <motion.div {...fade(0.5)}>
-          <Acronym words={t.hero.grc} show={ready} reduced={reduced} />
-        </motion.div>
 
         <div className="mt-8 lg:mt-12 grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] gap-x-20 gap-y-12 items-start">
           <div>

@@ -24,8 +24,8 @@ const HomePage: React.FC = () => {
           <Experience />
         </ParcoursProvider>
         <Projects />
-        <Studio />
         <Cyber />
+        <Studio />
         <Contact />
       </main>
     </ProjectsProvider>

@@ -46,7 +46,7 @@ src/
 ├── pages/                           # HomePage (page unique, les autres adresses y ramènent) · HardwarePage (/materiel, seule page à part : « quel modèle pour ma machine », lien en haut à droite du Studio IA) · ErrorPage (404, et 403 pour les adresses sensibles ; pas de robots.txt : il ramène à l'accueil)
 └── components/
     ├── layout/      Navigation.tsx · SectionMenu.tsx (menu des sections + fenêtre de contact) · Footer.tsx · LegalPanel.tsx (mentions légales, confidentialité, crédits : à tenir à jour si un service tiers, cookie ou formulaire est ajouté) · Intro.tsx (le logo Q s'écrit puis rejoint la barre du haut, 1×/session) · LatentGrain.tsx (grain qui se « débruite » au scroll)
-    ├── sections/    Hero (métier GRC dans le titre) · About · Skills (tableau de câblage compétences ↔ lieux de pratique) · Experience (liste au scroll, année épinglée + détail ; jamais de lieu ni de photo de site) · Projects (filtre épinglé domaine → spécialité + roue verticale de cartes au scroll) · Studio (hub IA à onglets : t2i, i2v, i3d, modèles sûrs, CPU/GPU) · Cyber (impact sur le SI, avant/maintenant) · Contact
+    ├── sections/    Hero (métier GRC dans le titre) · About · Skills (tableau de câblage compétences ↔ lieux de pratique) · Experience (liste au scroll, année épinglée + détail ; jamais de lieu ni de photo de site) · Projects (filtre épinglé domaine → spécialité + roue verticale de cartes au scroll) · Cyber (impact sur le SI, avant/maintenant) · Studio (hub IA à onglets : t2i, i2v, i3d, modèles sûrs, CPU/GPU) · Contact
     ├── generative/  LatentReveal.tsx (débruitage simulé d'une vraie image, canvas 2D) · MeshReveal.tsx (OBJ : bruit → voxels → mesh, three.js, en lazy)
     ├── studio/      NodeFlow.tsx (workflow en 4-5 nœuds, sans interaction) · HardwareGuide.tsx (contenu de /materiel)
     ├── ui/          Button · Logo (tracé dans data/logo.ts) · SectionHeader · FilterPills (filtre compact ; téléphone : `segmented` ou `scroll`) · SidePanel (panneau modal depuis la droite) · ContactDialog (fenêtre de contact) · ErrorBoundary (à mettre autour de tout composant `lazy` : sinon un fichier introuvable efface la page) · Tabs (onglets ?param=) · LanguageToggle · ThemeToggle
@@ -74,7 +74,8 @@ src/
 ## Direction artistique « Espace latent »
 
 - Le site raconte la génération d'une image : grain qui se débruite au scroll, nœuds et câbles ComfyUI comme fil conducteur, Ondine (Guilty Species) en pièce maîtresse.
-- Le métier affiché est la **GRC** (gouvernance, risques, conformité) : hero, Compétences, pied de page.
+- Le métier affiché est la **GRC** : hero, Compétences, pied de page. Ne pas redéplier le sigle, et rester discret sur les dashboards.
+- Image d'un projet : sur sa carte seulement, pas dans le panneau de détail.
 - Largeur : contenu centré en `max-w-7xl`, même sur grand écran (une version pleine largeur a été essayée puis écartée).
 - Pas de texte qui explique comment utiliser le site (« faites défiler », « choisissez… ») : l'interface doit se comprendre seule.
 - Une couleur par domaine (`--domain-*`), la même dans Compétences et Projets.

@@ -20,13 +20,12 @@ const experiencesFR: ExperienceText[] = [
     company: "SFR Business",
     period: "Octobre 2026 - Aujourd'hui",
     contractType: "Alternance",
-    description: "Alternance au sein de la direction Cybersécurité (SSI) de SFR Business : gouvernance, risques et conformité, sécurité dans les projets et suivi opérationnel.",
+    description: "Alternance au sein de la direction Cybersécurité (SSI) de SFR Business : GRC et sécurité dans les projets.",
     responsibilities: [
-      "GRC : gouvernance, gestion des risques et conformité du système d'information",
+      "Gestion des risques du système d'information",
       "Conformité réglementaire et normative : NIS2, DORA, ISO 27001, ISO 27005",
       "Préparation et accompagnement de l'audit ISO 27001",
       "Intégration de la sécurité dans les projets et suivi opérationnel",
-      "Création de dashboards et d'interfaces de suivi des projets et de la conformité",
       "Campagnes de sensibilisation à la cybersécurité"
     ]
   },
@@ -101,13 +100,12 @@ const experiencesEN: ExperienceText[] = [
     company: "SFR Business",
     period: "October 2026 - Present",
     contractType: "Work-study",
-    description: "Work-study in the Cybersecurity (ISS) department of SFR Business: governance, risk and compliance, security in projects and operational follow-up.",
+    description: "Work-study in the Cybersecurity (ISS) department of SFR Business: GRC and security in projects.",
     responsibilities: [
-      "GRC: governance, risk management and compliance of the information system",
+      "Risk management for the information system",
       "Regulatory and standards compliance: NIS2, DORA, ISO 27001, ISO 27005",
       "ISO 27001 audit preparation and support",
       "Security by design in projects and operational follow-up",
-      "Building dashboards and tracking interfaces for projects and compliance",
       "Cybersecurity awareness campaigns"
     ]
   },
