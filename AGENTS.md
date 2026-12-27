@@ -74,7 +74,7 @@ src/
 ## Direction artistique « Espace latent »
 
 - Le site raconte la génération d'une image : grain qui se débruite au scroll, nœuds et câbles ComfyUI comme fil conducteur, Ondine (Guilty Species) en pièce maîtresse.
-- Le métier affiché est la **GRC** (gouvernance, risques, conformité) : hero, titre de l'onglet, Compétences, pied de page.
+- Le métier affiché est la **GRC** (gouvernance, risques, conformité) : hero, Compétences, pied de page.
 - Largeur : contenu centré en `max-w-7xl`, même sur grand écran (une version pleine largeur a été essayée puis écartée).
 - Pas de texte qui explique comment utiliser le site (« faites défiler », « choisissez… ») : l'interface doit se comprendre seule.
 - Une couleur par domaine (`--domain-*`), la même dans Compétences et Projets.
