@@ -69,15 +69,11 @@ const Cyber: React.FC = () => {
           transition={{ duration: 0.6, ease: EASE }}
           className="group mt-10 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-xl border border-border/10 bg-glass hover:bg-glass-hover hover:border-accent/40 px-5 py-4 transition-colors"
         >
-          <span className="relative block w-28 sm:w-32 aspect-[16/10] rounded-lg overflow-hidden border border-border/10 shrink-0">
+          <span className="block w-28 sm:w-32 aspect-[16/10] rounded-lg overflow-hidden border border-border/10 shrink-0">
             <img src={c.newsletter.image} alt="" loading="lazy" className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
-            <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-accent shadow-[0_0_6px_1px_var(--glow)] animate-pulse" aria-hidden="true" />
           </span>
           <span className="flex-1 min-w-[12rem]">
-            <span className="flex items-center gap-2 font-display text-base font-semibold text-content">
-              {c.newsletter.label}
-              <span className="font-mono text-[0.65rem] font-normal tracking-wider text-accent uppercase">● {c.newsletter.live}</span>
-            </span>
+            <span className="block font-display text-base font-semibold text-content">{c.newsletter.label}</span>
             <span className="block text-sm text-content-faint">{c.newsletter.tagline}</span>
           </span>
           <span className="inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-full border border-border-strong text-sm text-content group-hover:border-accent group-hover:text-accent transition-colors">

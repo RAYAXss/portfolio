@@ -12,7 +12,6 @@ interface CyberNewsletter {
   tagline: string;
   cta: string;
   url: string;
-  live: string;
   image: string;
 }
 
@@ -26,62 +25,60 @@ interface CyberImpact {
 
 const fr: CyberImpact = {
   title: 'IA et cybersécurité',
-  lead: "Les mêmes modèles qui démocratisent l'IA abaissent aussi la barrière d'entrée des attaques : trois enjeux qui se recoupent plus qu'ils ne se succèdent.",
+  lead: 'Trois sujets que je suis dans ma veille.',
   shifts: [
     {
       id: 'crypto',
       title: 'Cryptographie',
-      text: "La cryptographie post-quantique n'est plus un sujet de recherche isolé : le NIST a déjà normalisé des algorithmes candidats, et les systèmes conçus pour durer doivent anticiper une migration qui prendra des années.",
+      text: 'Le NIST a publié ses premiers standards post-quantiques en 2024 (FIPS 203, 204 et 205). Il reste à inventorier ce qui chiffre quoi dans un SI, puis à migrer, ce qui prendra des années.',
     },
     {
       id: 'attack-models',
       title: "Modèles d'attaque",
-      text: "Les modèles d'attaque évoluent avec les usages de l'IA elle-même : injection de prompt, empoisonnement des données d'entraînement, extraction de modèle. Les cadres classiques (MITRE ATT&CK) s'étendent plutôt qu'ils ne disparaissent, avec des déclinaisons propres à l'IA (MITRE ATLAS).",
+      text: "L'IA apporte ses propres attaques : injection de prompt, empoisonnement des données d'entraînement, extraction de modèle. MITRE les recense dans ATLAS, le pendant d'ATT&CK pour l'IA.",
     },
     {
       id: 'accessibility',
       title: 'Accessibilité des modèles',
-      text: "Des modèles ouverts, peu coûteux à faire tourner, rendent certaines attaques plus simples à automatiser. Ce n'est pas qu'elles étaient rares hier et courantes aujourd'hui : c'est que le coût d'entrée baisse progressivement, pour des acteurs de plus en plus variés.",
+      text: "Des modèles ouverts tournent sur un simple PC. Écrire un phishing crédible ou un script d'attaque demande de moins en moins de compétences.",
     },
   ],
-  defense: "Côté défense, le même mouvement joue aussi dans l'autre sens : détection d'anomalies, tri des alertes, résumé d'incidents. Les mêmes modèles qui abaissent le coût d'une attaque abaissent aussi celui d'une veille sérieuse, et c'est tout l'objet de la newsletter ci-dessous.",
+  defense: "Ces modèles servent aussi à se défendre : tri des alertes, détection d'anomalies, résumé d'incidents.",
   newsletter: {
     label: 'Veille IA & Cyber',
     tagline: 'Actualité quotidienne, triée et archivée automatiquement.',
     cta: 'Lire la veille',
     url: 'https://newletters-pack.vercel.app/',
-    live: 'en direct',
     image: img('newletters.png'),
   },
 };
 
 const en: CyberImpact = {
   title: 'AI and cybersecurity',
-  lead: "The same models that make AI accessible also lower the barrier to entry for attacks: three issues that overlap more than they follow one another.",
+  lead: 'Three topics I follow closely.',
   shifts: [
     {
       id: 'crypto',
       title: 'Cryptography',
-      text: 'Post-quantum cryptography is no longer a niche research topic: NIST has already standardized candidate algorithms, and systems built to last must already plan for a migration that will take years.',
+      text: 'NIST published its first post-quantum standards in 2024 (FIPS 203, 204 and 205). The next step is to list what encrypts what in an information system, then migrate, which will take years.',
     },
     {
       id: 'attack-models',
       title: 'Attack models',
-      text: "Attack models evolve alongside AI usage itself: prompt injection, training-data poisoning, model extraction. Classic frameworks (MITRE ATT&CK) are extending rather than disappearing, with AI-specific variants (MITRE ATLAS).",
+      text: 'AI brings its own attacks: prompt injection, training-data poisoning, model extraction. MITRE lists them in ATLAS, the ATT&CK counterpart for AI.',
     },
     {
       id: 'accessibility',
       title: 'Model accessibility',
-      text: "Open models that are cheap to run make certain attacks easier to automate. It isn't that they were rare yesterday and common today overnight: the barrier to entry has been dropping gradually, for an increasingly varied set of actors.",
+      text: 'Open models run on an ordinary PC. Writing a believable phishing email or an attack script takes less and less skill.',
     },
   ],
-  defense: "On the defense side, the same shift runs the other way too: anomaly detection, alert triage, incident summaries. The same models that lower the cost of an attack also lower the cost of serious monitoring, which is exactly what the newsletter below is about.",
+  defense: 'These models also help with defence: alert triage, anomaly detection, incident summaries.',
   newsletter: {
     label: 'AI & Cyber Watch',
     tagline: 'Daily news, sorted and archived automatically.',
     cta: 'Read the watch',
     url: 'https://newletters-pack.vercel.app/',
-    live: 'live',
     image: img('newletters.png'),
   },
 };

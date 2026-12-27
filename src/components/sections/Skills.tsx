@@ -184,7 +184,7 @@ const Skills: React.FC = () => {
   return (
     <section id="skills" className="py-24">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <SectionHeader title={t.skills.title} lead={t.skills.lead} wire={false} className="lg:!mb-9" />
+        <SectionHeader title={t.skills.title} wire={false} className="lg:!mb-9" />
         <p className="sr-only" aria-live="polite">{status}</p>
 
         <div ref={boardRef} className="relative lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-x-28 xl:gap-x-36">
@@ -266,8 +266,6 @@ const Skills: React.FC = () => {
                       <span className="w-2 h-2 -mr-1 rounded-full bg-[rgb(var(--hue))]" />
                     </span>
                   </h3>
-                  <p className={`mt-2 text-content-muted ${main ? 'text-base md:text-lg' : 'text-sm md:text-base'}`}>{g.role}</p>
-
                   <ul className="mt-4 flex flex-wrap gap-2">
                     {g.items.map((item) => {
                       const on = litSkills.has(item.id);
