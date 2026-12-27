@@ -24,7 +24,7 @@ const Footer: React.FC = () => {
       {/* Subtle ambient glow */}
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div className="max-w-page mx-auto px-5 sm:px-8 lg:px-12 py-10">
         <div className="grid grid-cols-1 md:grid-cols-3 items-center gap-8 md:gap-6">
           {/* Brand */}
           <div className="text-center md:text-left">

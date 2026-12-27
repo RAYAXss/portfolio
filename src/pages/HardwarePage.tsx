@@ -15,7 +15,7 @@ const HardwarePage: React.FC = () => {
 
   return (
     <section className="pt-32 pb-24">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="max-w-page mx-auto px-5 sm:px-8 lg:px-12">
         <Link
           to="/"
           className="inline-flex items-center gap-2 min-h-[44px] text-sm font-medium text-content-muted hover:text-content transition-colors"

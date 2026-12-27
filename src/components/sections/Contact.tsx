@@ -30,9 +30,9 @@ const Contact: React.FC = () => {
 
   return (
     <section id="contact" className="py-28">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="max-w-page mx-auto px-5 sm:px-8 lg:px-12">
         <motion.h2
-          className="font-display font-extrabold tracking-[-0.04em] leading-[0.9] text-content text-[clamp(3rem,9vw,6rem)]"
+          className="font-display font-extrabold tracking-[-0.04em] leading-[0.9] text-content text-[clamp(3rem,9vw,6rem)] 2xl:text-[8rem]"
           initial={reduced ? false : 'hidden'}
           whileInView="show"
           viewport={{ once: true, amount: 0.5 }}

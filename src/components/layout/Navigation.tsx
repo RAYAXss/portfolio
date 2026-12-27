@@ -56,7 +56,7 @@ const Navigation: React.FC = () => {
           : 'bg-surface'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-page mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Left: Name → Home link */}
           <Link to="/" className="flex items-center gap-2.5 min-h-[44px]">
@@ -67,7 +67,7 @@ const Navigation: React.FC = () => {
           </Link>
 
           {/* Right: Theme, Language, menu des sections */}
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-2 min-[360px]:space-x-4">
             <ThemeToggle />
             <LanguageToggle />
 

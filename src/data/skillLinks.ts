@@ -2,7 +2,7 @@
  * Lien compétence → expériences (ids de src/data/experiences.ts), commun aux deux langues.
  * Les ids de compétences sont ceux de `skills.groups[].items[].id` dans fr.json / en.json.
  * Ne lier que ce que les missions de l'expérience mentionnent réellement ;
- * une compétence sans expérience vient de la formation ou des projets perso.
+ * une compétence sans expérience vient de la formation (skillTraining) ou des projets (skillProjects).
  *
  * 5 = SFR Business · 1 = Amadeus · 2 = ME3D Graft · 3 = AP-HP · 4 = EQUANS
  */
@@ -25,6 +25,7 @@ export const skillExperiences: Record<string, number[]> = {
   pentest: [],
   // Data & cloud
   python: [2, 3],
+  anonymisation: [3],
   sql: [1],
   scala: [1],
   spark: [1],
@@ -38,6 +39,7 @@ export const skillExperiences: Record<string, number[]> = {
   dashboards: [5, 4],
   agile: [1, 2],
   jira: [1],
+  trello: [3],
   specs: [1, 3],
   coordination: [1],
 };
@@ -47,3 +49,27 @@ export const skillsForExperience = (experienceId: number): string[] =>
   Object.entries(skillExperiences)
     .filter(([, ids]) => ids.includes(experienceId))
     .map(([id]) => id);
+
+/** Compétences étudiées au Mastère Cybersécurité de l'ESIEA. */
+export const skillTraining: string[] = ['web-vulns', 'app-vulns', 'crypto', 'virology'];
+
+/** Compétence → projets (ids de src/data/projects.ts) qui la montrent réellement. */
+export const skillProjects: Record<string, string[]> = {
+  'web-vulns': ['chronos', 'rootme'],
+  'app-vulns': ['chronos'],
+  crypto: ['password-manager', 'chronos'],
+  ctf: ['rootme', 'chronos'],
+  pentest: ['rootme'],
+  python: ['password-manager', 'cutclips', 'videoloader', 'disk-analyzer', 'nao'],
+  git: ['guilty-species', 'timeup', 'quiz-maker', 'cutclips', 'local-watermark', 'drawing-overlay', 'videoloader', 'disk-analyzer'],
+  specs: ['prosthetic-foot'],
+};
+
+/** Où une compétence a été pratiquée : une expérience, l'école ou les projets. */
+export type ProofId = `exp-${number}` | 'esiea' | 'projects';
+
+export const proofsForSkill = (skillId: string): ProofId[] => [
+  ...(skillExperiences[skillId] ?? []).map((id): ProofId => `exp-${id}`),
+  ...(skillTraining.includes(skillId) ? (['esiea'] as const) : []),
+  ...(skillProjects[skillId]?.length ? (['projects'] as const) : []),
+];

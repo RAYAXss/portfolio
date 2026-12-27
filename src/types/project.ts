@@ -1,4 +1,15 @@
-export type ProjectCategory = 'cyber' | 'dev' | 'engineering';
+export type ProjectCategory = 'cyber' | 'mechanical' | 'dev';
+
+/** Spécialité : le détail à l'intérieur d'un domaine, second niveau du filtre. */
+export type ProjectSpecialty =
+  | 'offensive' | 'crypto' | 'data-protection'
+  | 'cad' | 'fem' | 'additive' | 'testing' | 'lca'
+  | 'web' | 'game' | 'desktop' | 'realtime' | 'automation' | 'xr' | 'robotics';
+
+export interface ProjectDomain {
+  category: ProjectCategory;
+  specialties: ProjectSpecialty[];
+}
 
 /** Type de lien : décide du libellé et de l'icône affichés. */
 export type ProjectLinkKind = 'code' | 'demo' | 'report' | 'profile';
@@ -20,7 +31,8 @@ export interface Project {
   highlights: string[];
   /** Cadre du projet : "Projet personnel", "EPF, M1 (S2)"… */
   context: string;
-  category: ProjectCategory;
+  /** Domaines du projet, le principal en premier. */
+  domains: ProjectDomain[];
   techStack: string[];
   /** Captures, la première sert de miniature. Chemins sous public/. */
   images: string[];

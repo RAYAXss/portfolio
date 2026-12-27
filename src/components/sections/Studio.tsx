@@ -85,7 +85,7 @@ const TextToImage: React.FC<{ workflow: ComfyUIWorkflow }> = ({ workflow }) => {
   return (
     <>
       <Intro workflow={workflow} active={step === 0 ? 0 : step < ONDINE_STEPS ? 1 : 3} />
-      <div className="mt-12 grid md:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] gap-x-14 gap-y-8 items-center">
+      <div className="mt-12 grid md:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] 2xl:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] gap-x-14 2xl:gap-x-20 gap-y-8 items-center">
         {/* Lecture automatique à l'entrée dans l'écran ; le curseur prend la main dès qu'on le touche */}
         <div className="rounded-md overflow-hidden border border-border/10">
           <LatentReveal
@@ -98,7 +98,7 @@ const TextToImage: React.FC<{ workflow: ComfyUIWorkflow }> = ({ workflow }) => {
             replayKey={replay}
           />
         </div>
-        <div className="max-w-md">
+        <div className="max-w-md 2xl:max-w-2xl">
           <Scrubber
             id="studio-steps"
             label={t.studio.scrub}
@@ -233,7 +233,7 @@ const Studio: React.FC = () => {
 
   return (
     <section id="studio" className="py-24">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="max-w-page mx-auto px-5 sm:px-8 lg:px-12">
         <SectionHeader
           title={t.studio.title}
           lead={t.studio.lead}

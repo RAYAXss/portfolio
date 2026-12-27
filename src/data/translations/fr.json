@@ -15,10 +15,9 @@
   },
   "hero": {
     "name": "Quentin COLPART",
-    "title": "Ingénieur Data · IA · Cybersécurité",
+    "title": "Ingénieur cybersécurité GRC",
     "viewProjects": "Voir mes projets",
     "contactMe": "Me contacter",
-    "scroll": "Défiler",
     "pitch": "Je relie data, IA et sécurité pour rendre la cyber claire et mesurable.",
     "facts": [
       {
@@ -36,6 +35,11 @@
         "value": "AMADEUS, ME3D Graft, AP-HP, EQUANS",
         "detail": "Data, IA médicale, risques cyber"
       }
+    ],
+    "grc": [
+      "Gouvernance",
+      "Risques",
+      "Conformité"
     ]
   },
   "about": {
@@ -68,7 +72,7 @@
         ]
       }
     },
-    "lead": "Ingénieur data & IA, aujourd'hui en cybersécurité.",
+    "lead": "Ingénieur data & IA, aujourd'hui en cybersécurité, côté GRC.",
     "chapters": [
       {
         "title": "D'où je viens",
@@ -100,6 +104,7 @@
       {
         "id": "grc",
         "title": "GRC & Conformité",
+        "role": "Mon métier : cadrer les risques et amener le SI à la conformité.",
         "items": [
           {
             "id": "iso27001",
@@ -133,12 +138,12 @@
             "id": "awareness",
             "label": "Sensibilisation"
           }
-        ],
-        "context": "SFR Business, EQUANS"
+        ]
       },
       {
         "id": "tech",
         "title": "Sécurité technique",
+        "role": "Comprendre les attaques, pour juger un risque sur du concret.",
         "items": [
           {
             "id": "web-vulns",
@@ -164,16 +169,20 @@
             "id": "pentest",
             "label": "Pentesting"
           }
-        ],
-        "context": "ESIEA, RootMe, projets perso"
+        ]
       },
       {
         "id": "data",
         "title": "Data & Cloud",
+        "role": "Collecter et croiser les données derrière les indicateurs.",
         "items": [
           {
             "id": "python",
             "label": "Python"
+          },
+          {
+            "id": "anonymisation",
+            "label": "Anonymisation DICOM"
           },
           {
             "id": "sql",
@@ -211,12 +220,12 @@
             "id": "git",
             "label": "Git/GitHub"
           }
-        ],
-        "context": "Amadeus, ME3D Graft, AP-HP"
+        ]
       },
       {
         "id": "pm",
         "title": "Pilotage",
+        "role": "Faire avancer les sujets avec les équipes et suivre où on en est.",
         "items": [
           {
             "id": "dashboards",
@@ -228,7 +237,11 @@
           },
           {
             "id": "jira",
-            "label": "Jira/Trello"
+            "label": "Jira"
+          },
+          {
+            "id": "trello",
+            "label": "Trello"
           },
           {
             "id": "specs",
@@ -238,11 +251,10 @@
             "id": "coordination",
             "label": "Coordination"
           }
-        ],
-        "context": "Amadeus (Scrum Master), SFR Business"
+        ]
       }
     ],
-    "lead": "Choisissez une compétence : le site vous montre où je l'ai pratiquée."
+    "lead": "La GRC est mon métier, le reste l'alimente. Choisissez une compétence : le site vous montre où je l'ai pratiquée."
   },
   "projects": {
     "title": "Projets",
@@ -254,8 +266,8 @@
     "filters": {
       "all": "Tous",
       "cyber": "Cybersécurité",
-      "dev": "Développement",
-      "engineering": "Ingénierie"
+      "mechanical": "Ingénierie mécanique",
+      "dev": "Développement"
     },
     "links": {
       "code": "Voir le code",
@@ -268,7 +280,30 @@
     "noLinks": "Pas de lien public pour ce projet.",
     "open": "Afficher le détail",
     "close": "Masquer le détail",
-    "screenshot": "Capture de {title}"
+    "screenshot": "Capture de {title}",
+    "filtersShort": {
+      "all": "Tous",
+      "cyber": "Cyber",
+      "mechanical": "Méca",
+      "dev": "Dev"
+    },
+    "specialties": {
+      "offensive": "Sécurité offensive",
+      "crypto": "Cryptographie",
+      "data-protection": "Protection des données",
+      "cad": "CAO",
+      "fem": "Éléments finis",
+      "additive": "Fabrication additive",
+      "testing": "Essais mécaniques",
+      "lca": "Cycle de vie",
+      "web": "Application web",
+      "game": "Jeu",
+      "desktop": "Application de bureau",
+      "realtime": "Temps réel",
+      "automation": "Automatisation",
+      "xr": "Réalité virtuelle",
+      "robotics": "Robotique"
+    }
   },
   "contact": {
     "title": "Me contacter",
@@ -308,7 +343,7 @@
   },
   "footer": {
     "name": "Quentin Colpart",
-    "role": "Ingénieur Data · IA · Cybersécurité",
+    "role": "Ingénieur cybersécurité GRC · Data · IA",
     "builtWith": "Construit avec React + TypeScript"
   },
   "intro": {
@@ -345,16 +380,26 @@
   },
   "skillsLinks": {
     "clear": "Tout afficher",
-    "none": "Formation et projets perso"
+    "proofs": "Où je l'ai pratiqué",
+    "school": "Mastère Cybersécurité",
+    "projects": "Projets",
+    "projectsDetail": "Personnels et d'école",
+    "see": "Voir l'expérience",
+    "count": "{n} compétences",
+    "countOne": "1 compétence"
   },
   "projectsUi": {
-    "arc": "Filtrer les projets par type",
+    "arc": "Filtrer les projets par domaine",
     "close": "Fermer le projet",
     "count": "{n} projets",
     "ringHint": "Faites défiler : les projets tournent",
     "open": "Ouvrir le projet",
     "prev": "Projet précédent",
-    "next": "Projet suivant"
+    "next": "Projet suivant",
+    "detail": "Préciser : {domain}",
+    "detailAll": "Tout",
+    "detailHint": "Choisissez un domaine pour préciser.",
+    "domains": "Domaines"
   },
   "certs": {
     "items": [
@@ -444,14 +489,14 @@
     }
   },
   "errors": {
-    "back": "Retour au portfolio",
+    "403": {
+      "title": "Accès refusé",
+      "text": "Cette adresse n'est pas ouverte au public. Le reste du portfolio, si."
+    },
     "404": {
       "title": "Page introuvable",
       "text": "Cette adresse ne mène nulle part. Le portfolio, lui, est bien là."
     },
-    "403": {
-      "title": "Accès refusé",
-      "text": "Cette adresse n'est pas ouverte au public. Le reste du portfolio, si."
-    }
+    "back": "Retour au portfolio"
   }
 }

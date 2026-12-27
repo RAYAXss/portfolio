@@ -15,10 +15,9 @@
   },
   "hero": {
     "name": "Quentin COLPART",
-    "title": "Data · AI · Cybersecurity Engineer",
+    "title": "GRC Cybersecurity Engineer",
     "viewProjects": "View Projects",
     "contactMe": "Contact Me",
-    "scroll": "Scroll",
     "pitch": "I connect data, AI and security to make cyber clear and measurable.",
     "facts": [
       {
@@ -36,6 +35,11 @@
         "value": "AMADEUS, ME3D Graft, AP-HP, EQUANS",
         "detail": "Data, medical AI, cyber risk"
       }
+    ],
+    "grc": [
+      "Governance",
+      "Risk",
+      "Compliance"
     ]
   },
   "about": {
@@ -68,7 +72,7 @@
         ]
       }
     },
-    "lead": "Data & AI engineer, now in cybersecurity.",
+    "lead": "Data & AI engineer, now in cybersecurity, on the GRC side.",
     "chapters": [
       {
         "title": "Where I come from",
@@ -100,6 +104,7 @@
       {
         "id": "grc",
         "title": "GRC & Compliance",
+        "role": "My job: framing risks and bringing the information system to compliance.",
         "items": [
           {
             "id": "iso27001",
@@ -133,12 +138,12 @@
             "id": "awareness",
             "label": "Awareness"
           }
-        ],
-        "context": "SFR Business, EQUANS"
+        ]
       },
       {
         "id": "tech",
         "title": "Technical security",
+        "role": "Understanding attacks, to judge a risk on solid ground.",
         "items": [
           {
             "id": "web-vulns",
@@ -164,16 +169,20 @@
             "id": "pentest",
             "label": "Pentesting"
           }
-        ],
-        "context": "ESIEA, RootMe, side projects"
+        ]
       },
       {
         "id": "data",
         "title": "Data & Cloud",
+        "role": "Collecting and joining the data behind the indicators.",
         "items": [
           {
             "id": "python",
             "label": "Python"
+          },
+          {
+            "id": "anonymisation",
+            "label": "DICOM anonymisation"
           },
           {
             "id": "sql",
@@ -211,12 +220,12 @@
             "id": "git",
             "label": "Git/GitHub"
           }
-        ],
-        "context": "Amadeus, ME3D Graft, AP-HP"
+        ]
       },
       {
         "id": "pm",
         "title": "Delivery",
+        "role": "Moving topics forward with teams and tracking where we stand.",
         "items": [
           {
             "id": "dashboards",
@@ -228,7 +237,11 @@
           },
           {
             "id": "jira",
-            "label": "Jira/Trello"
+            "label": "Jira"
+          },
+          {
+            "id": "trello",
+            "label": "Trello"
           },
           {
             "id": "specs",
@@ -238,11 +251,10 @@
             "id": "coordination",
             "label": "Coordination"
           }
-        ],
-        "context": "Amadeus (Scrum Master), SFR Business"
+        ]
       }
     ],
-    "lead": "Pick a skill: the site shows you where I used it."
+    "lead": "GRC is my job, the rest feeds it. Pick a skill: the site shows you where I used it."
   },
   "projects": {
     "title": "Projects",
@@ -254,8 +266,8 @@
     "filters": {
       "all": "All",
       "cyber": "Cybersecurity",
-      "dev": "Development",
-      "engineering": "Engineering"
+      "mechanical": "Mechanical engineering",
+      "dev": "Development"
     },
     "links": {
       "code": "View code",
@@ -268,7 +280,30 @@
     "noLinks": "No public link for this project.",
     "open": "Show details",
     "close": "Hide details",
-    "screenshot": "Screenshot of {title}"
+    "screenshot": "Screenshot of {title}",
+    "filtersShort": {
+      "all": "All",
+      "cyber": "Cyber",
+      "mechanical": "Mech",
+      "dev": "Dev"
+    },
+    "specialties": {
+      "offensive": "Offensive security",
+      "crypto": "Cryptography",
+      "data-protection": "Data protection",
+      "cad": "CAD",
+      "fem": "Finite elements",
+      "additive": "Additive manufacturing",
+      "testing": "Mechanical testing",
+      "lca": "Life cycle",
+      "web": "Web app",
+      "game": "Game",
+      "desktop": "Desktop app",
+      "realtime": "Real time",
+      "automation": "Automation",
+      "xr": "Virtual reality",
+      "robotics": "Robotics"
+    }
   },
   "contact": {
     "title": "Get In Touch",
@@ -308,7 +343,7 @@
   },
   "footer": {
     "name": "Quentin Colpart",
-    "role": "Data · AI · Cybersecurity Engineer",
+    "role": "GRC Cybersecurity Engineer · Data · AI",
     "builtWith": "Built with React + TypeScript"
   },
   "intro": {
@@ -345,16 +380,26 @@
   },
   "skillsLinks": {
     "clear": "Show all",
-    "none": "Education and personal projects"
+    "proofs": "Where I used it",
+    "school": "Master's in Cybersecurity",
+    "projects": "Projects",
+    "projectsDetail": "Personal and school",
+    "see": "See the experience",
+    "count": "{n} skills",
+    "countOne": "1 skill"
   },
   "projectsUi": {
-    "arc": "Filter projects by type",
+    "arc": "Filter projects by field",
     "close": "Close project",
     "count": "{n} projects",
     "ringHint": "Scroll: the projects turn",
     "open": "Open project",
     "prev": "Previous project",
-    "next": "Next project"
+    "next": "Next project",
+    "detail": "Refine: {domain}",
+    "detailAll": "All",
+    "detailHint": "Pick a field to refine.",
+    "domains": "Fields"
   },
   "certs": {
     "items": [
@@ -444,14 +489,14 @@
     }
   },
   "errors": {
-    "back": "Back to the portfolio",
+    "403": {
+      "title": "Access denied",
+      "text": "This address is not open to the public. The rest of the portfolio is."
+    },
     "404": {
       "title": "Page not found",
       "text": "This address leads nowhere. The portfolio is right here, though."
     },
-    "403": {
-      "title": "Access denied",
-      "text": "This address is not open to the public. The rest of the portfolio is."
-    }
+    "back": "Back to the portfolio"
   }
 }
