@@ -13,7 +13,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 /* ─────────────────────────────────────────────
    Hero typographique, aligné à gauche : le nom sur toute la largeur et, dans le même titre,
    le métier (GRC).
-   Puis à gauche une phrase et les actions, à droite trois repères
+   Puis à gauche les actions (pas de phrase d'accroche), à droite trois repères
    (où je suis, ce que j'étudie, où je suis passé). Pas d'image ni de décor.
 ───────────────────────────────────────────── */
 
@@ -80,11 +80,7 @@ const Hero: React.FC = () => {
 
         <div className="mt-8 lg:mt-12 grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] gap-x-20 gap-y-12 items-start">
           <div>
-            <motion.p {...fade(0.6)} className="text-lg md:text-xl text-content-muted leading-relaxed max-w-[42ch]">
-              {t.hero.pitch}
-            </motion.p>
-
-            <motion.div {...fade(0.68)} className="mt-8 flex flex-wrap items-center gap-3">
+            <motion.div {...fade(0.6)} className="flex flex-wrap items-center gap-3">
               <Button variant="primary" onClick={() => scrollTo('projects')}>
                 {t.hero.viewProjects}
               </Button>
@@ -109,7 +105,7 @@ const Hero: React.FC = () => {
             </motion.div>
           </div>
 
-          <motion.dl {...fade(0.76)} className="border-t border-border/10">
+          <motion.dl {...fade(0.7)} className="border-t border-border/10">
             {t.hero.facts.map((f) => (
               <div key={f.label} className="grid grid-cols-[7rem_minmax(0,1fr)] gap-4 py-4 border-b border-border/10">
                 <dt className="text-sm text-content-faint pt-0.5">{f.label}</dt>

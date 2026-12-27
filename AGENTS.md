@@ -79,7 +79,8 @@ src/
 - Largeur : contenu centré en `max-w-7xl`, même sur grand écran (une version pleine largeur a été essayée puis écartée).
 - Pas de texte qui explique comment utiliser le site (« faites défiler », « choisissez… ») : l'interface doit se comprendre seule.
 - Une couleur par domaine (`--domain-*`), la même dans Compétences et Projets.
-- Hero typographique, sans image ni décor : nom, métier, une phrase, deux actions, trois repères. Pas de style « verre » ni de batch de projets.
+- Textes : des faits, en phrases courtes. Pas de slogan ni de phrase d'accroche, pas de « ce n'est pas X, c'est Y », pas de badge clignotant.
+- Hero typographique, sans image ni décor : nom, métier, deux actions, trois repères. Pas de style « verre » ni de batch de projets.
 - Mise en page éditoriale **alignée à gauche** (pas de section centrée). Titres en `font-display`, `font-mono` réservé aux données (étapes, scores, paramètres).
 - Un titre de section se révèle par masque (`SectionHeader`) ; pas de révélation lettre par lettre, pas d'eyebrow au-dessus des titres.
 - Animations Framer Motion déclenchées par un parent visible (un élément masqué par `overflow-hidden` n'intersecte jamais).
