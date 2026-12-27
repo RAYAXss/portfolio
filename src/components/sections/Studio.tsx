@@ -37,13 +37,12 @@ const Intro: React.FC<{ workflow: ComfyUIWorkflow; active?: number }> = ({ workf
 const Scrubber: React.FC<{
   id: string;
   label: string;
-  hint: string;
   step: number;
   steps: number;
   onChange: (step: number) => void;
   onReplay?: () => void;
   replayLabel: string;
-}> = ({ id, label, hint, step, steps, onChange, onReplay, replayLabel }) => (
+}> = ({ id, label, step, steps, onChange, onReplay, replayLabel }) => (
   <div>
     <label htmlFor={id} className="flex items-baseline justify-between text-sm">
       <span className="font-medium text-content">{label}</span>
@@ -61,11 +60,7 @@ const Scrubber: React.FC<{
       onChange={(e) => onChange(Number(e.target.value))}
       className="latent-range mt-3 w-full"
       style={{ '--pct': `${(step / steps) * 100}%` } as React.CSSProperties}
-      aria-describedby={`${id}-hint`}
     />
-    <p id={`${id}-hint`} className="mt-2 text-xs text-content-faint">
-      {hint}
-    </p>
     {onReplay && (
       <button type="button" onClick={onReplay} className={`${textLink} mt-2`}>
         {replayLabel}
@@ -102,7 +97,6 @@ const TextToImage: React.FC<{ workflow: ComfyUIWorkflow }> = ({ workflow }) => {
           <Scrubber
             id="studio-steps"
             label={t.studio.scrub}
-            hint={t.studio.scrubHint}
             step={step}
             steps={ONDINE_STEPS}
             onChange={(s) => {
@@ -187,7 +181,6 @@ const ImageTo3D: React.FC<{ workflow: ComfyUIWorkflow }> = ({ workflow }) => {
           <Scrubber
             id="studio-mesh-steps"
             label={t.mesh.scrub}
-            hint={t.mesh.scrubHint}
             step={step}
             steps={MESH_STEPS}
             onChange={(s) => {

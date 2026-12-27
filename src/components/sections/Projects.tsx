@@ -381,7 +381,6 @@ const ProjectFan: React.FC<{
                   </button>
                 )}
               </div>
-              <p className="hidden lg:block mt-3 text-xs text-content-faint">{t.projectsUi.ringHint}</p>
             </div>
 
             {/* Roue de cartes, fondue en haut et en bas */}
@@ -493,9 +492,7 @@ const Projects: React.FC = () => {
       />
       {/* Hauteur réservée : choisir un domaine ne décale pas les cartes */}
       <div className="min-h-[44px] sm:min-h-[38px] flex items-center lg:justify-end">
-        {category === 'all' ? (
-          <p className="text-xs text-content-muted">{t.projectsUi.detailHint}</p>
-        ) : (
+        {category !== 'all' && (
           <motion.div
             key={category}
             className="min-w-0 w-full"

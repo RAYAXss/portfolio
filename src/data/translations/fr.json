@@ -254,7 +254,7 @@
         ]
       }
     ],
-    "lead": "La GRC est mon métier, le reste l'alimente. Choisissez une compétence : le site vous montre où je l'ai pratiquée."
+    "lead": "La GRC est mon métier. La sécurité technique, la data et le pilotage viennent l'appuyer."
   },
   "projects": {
     "title": "Projets",
@@ -357,7 +357,6 @@
     "title": "Studio IA",
     "lead": "Ce que je construis avec l'IA, en local, sur ma machine.",
     "scrub": "Étape de débruitage",
-    "scrubHint": "Faites glisser pour revenir dans l'espace latent",
     "params": "Réglages",
     "openProject": "Voir le projet Guilty Species",
     "tabsLabel": "Workflows du studio",
@@ -392,13 +391,11 @@
     "arc": "Filtrer les projets par domaine",
     "close": "Fermer le projet",
     "count": "{n} projets",
-    "ringHint": "Faites défiler : les projets tournent",
     "open": "Ouvrir le projet",
     "prev": "Projet précédent",
     "next": "Projet suivant",
     "detail": "Préciser : {domain}",
     "detailAll": "Tout",
-    "detailHint": "Choisissez un domaine pour préciser.",
     "domains": "Domaines"
   },
   "certs": {
@@ -427,7 +424,6 @@
     "output": "Rendu 3D (OBJ)",
     "outputAlt": "Champignon en 3D, à faire tourner",
     "scrub": "Étape de reconstruction",
-    "scrubHint": "Faites glisser pour revenir aux voxels. Tournez l'objet à la souris ou au doigt.",
     "replay": "Rejouer la reconstruction",
     "wire": "Fil de fer",
     "download": "Télécharger l'OBJ",

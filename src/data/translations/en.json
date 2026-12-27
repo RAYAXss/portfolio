@@ -254,7 +254,7 @@
         ]
       }
     ],
-    "lead": "GRC is my job, the rest feeds it. Pick a skill: the site shows you where I used it."
+    "lead": "GRC is my job. Technical security, data and delivery support it."
   },
   "projects": {
     "title": "Projects",
@@ -357,7 +357,6 @@
     "title": "AI Studio",
     "lead": "What I build with AI, locally, on my own machine.",
     "scrub": "Denoising step",
-    "scrubHint": "Drag to go back into latent space",
     "params": "Settings",
     "openProject": "See the Guilty Species project",
     "tabsLabel": "Studio workflows",
@@ -392,13 +391,11 @@
     "arc": "Filter projects by field",
     "close": "Close project",
     "count": "{n} projects",
-    "ringHint": "Scroll: the projects turn",
     "open": "Open project",
     "prev": "Previous project",
     "next": "Next project",
     "detail": "Refine: {domain}",
     "detailAll": "All",
-    "detailHint": "Pick a field to refine.",
     "domains": "Fields"
   },
   "certs": {
@@ -427,7 +424,6 @@
     "output": "3D render (OBJ)",
     "outputAlt": "3D mushroom you can rotate",
     "scrub": "Reconstruction step",
-    "scrubHint": "Drag to go back to the voxels. Rotate the object with your mouse or finger.",
     "replay": "Replay the reconstruction",
     "wire": "Wireframe",
     "download": "Download the OBJ",
