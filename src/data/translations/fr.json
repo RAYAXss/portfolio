@@ -35,11 +35,6 @@
         "value": "AMADEUS, ME3D Graft, AP-HP, EQUANS",
         "detail": "Data, IA médicale, risques cyber"
       }
-    ],
-    "grc": [
-      "Gouvernance",
-      "Risques",
-      "Conformité"
     ]
   },
   "about": {
@@ -81,7 +76,7 @@
       },
       {
         "title": "Ce que je fais",
-        "text": "Je suis en alternance à la direction Cybersécurité de SFR Business. J'y travaille sur la conformité NIS2, DORA et ISO 27001, la sécurité dans les projets, la sensibilisation et les dashboards qui permettent de suivre tout ça.",
+        "text": "Je suis en alternance à la direction Cybersécurité de SFR Business. J'y travaille sur la conformité NIS2, DORA et ISO 27001, la sécurité dans les projets et la sensibilisation.",
         "note": ""
       },
       {
@@ -280,7 +275,6 @@
     "noLinks": "Pas de lien public pour ce projet.",
     "open": "Afficher le détail",
     "close": "Masquer le détail",
-    "screenshot": "Capture de {title}",
     "filtersShort": {
       "all": "Tous",
       "cyber": "Cyber",

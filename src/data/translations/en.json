@@ -35,11 +35,6 @@
         "value": "AMADEUS, ME3D Graft, AP-HP, EQUANS",
         "detail": "Data, medical AI, cyber risk"
       }
-    ],
-    "grc": [
-      "Governance",
-      "Risk",
-      "Compliance"
     ]
   },
   "about": {
@@ -81,7 +76,7 @@
       },
       {
         "title": "What I do",
-        "text": "I am in a work-study position in SFR Business's Cybersecurity department. I work on NIS2, DORA and ISO 27001 compliance, security in projects, awareness, and the dashboards that keep track of it all.",
+        "text": "I am in a work-study position in SFR Business's Cybersecurity department. I work on NIS2, DORA and ISO 27001 compliance, security in projects, and awareness.",
         "note": ""
       },
       {
@@ -280,7 +275,6 @@
     "noLinks": "No public link for this project.",
     "open": "Show details",
     "close": "Hide details",
-    "screenshot": "Screenshot of {title}",
     "filtersShort": {
       "all": "All",
       "cyber": "Cyber",

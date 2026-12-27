@@ -10,7 +10,7 @@ import ThemeToggle from '../ui/ThemeToggle';
 import Logo from '../ui/Logo';
 import SectionMenu from './SectionMenu';
 
-const SECTIONS = ['hero', 'about', 'skills', 'experience', 'projects', 'studio', 'cyber', 'contact'];
+const SECTIONS = ['hero', 'about', 'skills', 'experience', 'projects', 'cyber', 'studio', 'contact'];
 
 const Navigation: React.FC = () => {
   const { t: translations } = useLanguage();
@@ -39,8 +39,8 @@ const Navigation: React.FC = () => {
     { id: 'skills', label: translations.nav.skills },
     { id: 'experience', label: translations.nav.experience },
     { id: 'projects', label: translations.nav.projects },
-    { id: 'studio', label: translations.nav.studio },
     { id: 'cyber', label: translations.nav.cyber },
+    { id: 'studio', label: translations.nav.studio },
     { id: 'contact', label: translations.nav.contact },
   ];
 

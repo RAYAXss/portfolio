@@ -34,7 +34,7 @@ export interface Project {
   /** Domaines du projet, le principal en premier. */
   domains: ProjectDomain[];
   techStack: string[];
-  /** Captures, la première sert de miniature. Chemins sous public/. */
+  /** Captures sous public/ ; seule la première est affichée, sur la carte. */
   images: string[];
   status?: string;
   /** Liens utiles : code, démo à tester, rapport/mémoire (PDF sous public/docs/projects/), profil. */
