@@ -275,7 +275,7 @@ const ProjectFan: React.FC<{
     const update = () => {
       const w = window.innerWidth;
       // 0.78 : l'axe est à 42 % de la largeur, au-delà la carte serait coupée à gauche
-      const max = Math.min(w < 640 ? 280 : w < 1024 ? 360 : w < 1536 ? 460 : 660, wheel.clientWidth * 0.78);
+      const max = Math.min(w < 640 ? 280 : w < 1024 ? 360 : 460, wheel.clientWidth * 0.78);
       setCardW(Math.round(Math.min(max, Math.max(150, (wheel.clientHeight * 0.66 - 48) / 0.625))));
     };
     const ro = new ResizeObserver(update);
@@ -325,12 +325,12 @@ const ProjectFan: React.FC<{
   return (
     <div ref={trackRef} style={{ height: `${100 + Math.max(n - 1, 0) * 24}vh` }} className="relative">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
-        <div className="relative max-w-page h-full mx-auto px-5 sm:px-8 lg:px-12 pt-[4.75rem] lg:pt-24 pb-5 flex flex-col">
+        <div className="relative max-w-7xl h-full mx-auto px-5 sm:px-8 lg:px-12 pt-[4.75rem] lg:pt-24 pb-5 flex flex-col">
           {/* Titre épinglé avec les cartes (grand écran) ; le filtre l'est partout */}
           <div className="hidden lg:block shrink-0">{header}</div>
           <div className="lg:hidden shrink-0">{filters}</div>
 
-          <div className="flex-1 min-h-0 flex flex-col lg:grid lg:grid-cols-[minmax(0,27rem)_minmax(0,1fr)] 2xl:grid-cols-[minmax(0,34rem)_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)] gap-4 lg:gap-12 lg:items-center">
+          <div className="flex-1 min-h-0 flex flex-col lg:grid lg:grid-cols-[minmax(0,27rem)_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)] gap-4 lg:gap-12 lg:items-center">
             {/* Texte de la carte de face */}
             <div className="order-2 lg:order-1 shrink-0" aria-live="polite">
               <p className="font-mono text-xs tabular-nums text-content-faint">
@@ -345,12 +345,12 @@ const ProjectFan: React.FC<{
                   animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                   transition={{ duration: 0.25, ease: EASE }}
                 >
-                  <h3 className="mt-2 font-display text-2xl sm:text-3xl 2xl:text-5xl font-bold tracking-[-0.025em] text-content">{current.title}</h3>
+                  <h3 className="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-content">{current.title}</h3>
                   <p className="mt-1 text-sm text-content-faint">
                     {current.context}
                     {current.status && <span className="ml-2 text-accent">· {current.status}</span>}
                   </p>
-                  <p className="mt-3 text-sm sm:text-base 2xl:text-lg text-content-muted leading-relaxed">{current.summary}</p>
+                  <p className="mt-3 text-sm sm:text-base text-content-muted leading-relaxed">{current.summary}</p>
                   <Domains project={current} className="mt-4" />
                   {current.techStack.length > 0 && (
                     <ul className="mt-4 hidden sm:flex flex-wrap gap-1.5" aria-label={t.projects.stack}>
@@ -418,7 +418,7 @@ const ProjectFan: React.FC<{
 
 /** Grille simple (reduced motion, téléphone couché) */
 const ProjectGrid: React.FC<{ projects: Project[]; onOpen: (p: Project, el: HTMLButtonElement) => void }> = ({ projects, onOpen }) => (
-  <ul className="max-w-page mx-auto px-5 sm:px-8 lg:px-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
+  <ul className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
     {projects.map((project) => (
       <li key={project.id}>
         <button type="button" onClick={(e) => onOpen(project, e.currentTarget)} aria-haspopup="dialog" className="group block w-full text-left">
@@ -530,7 +530,7 @@ const Projects: React.FC = () => {
   return (
     <section id="projects" className="pt-24 pb-12">
       {/* Petits écrans et grille : en-tête au-dessus ; grand écran : épinglé avec la roue */}
-      <div className={`max-w-page mx-auto px-5 sm:px-8 lg:px-12 ${flat ? 'mb-8' : 'lg:hidden'}`}>{header}</div>
+      <div className={`max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 ${flat ? 'mb-8' : 'lg:hidden'}`}>{header}</div>
 
       {flat ? <ProjectGrid projects={visible} onOpen={onOpen} /> : <ProjectFan projects={visible} header={header} filters={filters} onOpen={onOpen} />}
 

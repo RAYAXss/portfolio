@@ -24,10 +24,10 @@ const Cyber: React.FC = () => {
 
   return (
     <section id="cyber" className="py-24">
-      <div className="max-w-page mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <SectionHeader title={c.title} lead={c.lead} />
 
-        <ul className="border-t border-border/10 2xl:grid 2xl:grid-cols-3 2xl:gap-x-16">
+        <ul className="border-t border-border/10">
           {c.shifts.map((s, i) => {
             const Icon = icons[s.id];
             return (
@@ -37,13 +37,13 @@ const Cyber: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.4 }}
                 transition={{ duration: 0.6, delay: i * 0.06, ease: EASE }}
-                className="grid content-start md:grid-cols-[13rem_minmax(0,1fr)] 2xl:grid-cols-1 gap-x-8 gap-y-2 py-7 border-b border-border/10 2xl:border-b-0"
+                className="grid md:grid-cols-[13rem_minmax(0,1fr)] gap-x-8 gap-y-2 py-7 border-b border-border/10"
               >
                 <h3 className="flex items-center md:items-start gap-3 font-display text-lg font-semibold text-content">
                   <Icon className="w-5 h-5 md:mt-1 shrink-0 text-accent" aria-hidden="true" />
                   {s.title}
                 </h3>
-                <p className="text-content-muted leading-relaxed max-w-[85ch]">{s.text}</p>
+                <p className="text-content-muted leading-relaxed">{s.text}</p>
               </motion.li>
             );
           })}
@@ -54,7 +54,7 @@ const Cyber: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.6, ease: EASE }}
-          className="mt-8 text-content-muted leading-relaxed max-w-[85ch]"
+          className="mt-8 text-content-muted leading-relaxed"
         >
           {c.defense}
         </motion.p>

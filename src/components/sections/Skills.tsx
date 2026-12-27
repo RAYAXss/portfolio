@@ -183,11 +183,11 @@ const Skills: React.FC = () => {
 
   return (
     <section id="skills" className="py-24">
-      <div className="max-w-page mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <SectionHeader title={t.skills.title} lead={t.skills.lead} wire={false} className="lg:!mb-9" />
         <p className="sr-only" aria-live="polite">{status}</p>
 
-        <div ref={boardRef} className="relative lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-x-28 xl:gap-x-36 2xl:grid-cols-[minmax(0,1fr)_25rem] 2xl:gap-x-52">
+        <div ref={boardRef} className="relative lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-x-28 xl:gap-x-36">
           {/* Câbles */}
           {geo && (
             <svg className="hidden lg:block absolute inset-0 w-full h-full overflow-visible pointer-events-none" fill="none" aria-hidden="true">

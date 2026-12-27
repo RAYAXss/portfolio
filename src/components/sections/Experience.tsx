@@ -144,7 +144,7 @@ const Experience: React.FC = () => {
 
   return (
     <section id="experience" className="py-24">
-      <div className="max-w-page mx-auto px-5 sm:px-8 lg:px-12 lg:grid lg:grid-cols-[21rem_minmax(0,1fr)] lg:gap-x-16">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 lg:grid lg:grid-cols-[21rem_minmax(0,1fr)] lg:gap-x-16">
         {/* Titre, épinglé sur grand écran avec l'année en cours de lecture */}
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeader title={t.experience.title} lead={t.experience.lead} wire={false} className="!mb-5" />
@@ -184,65 +184,60 @@ const Experience: React.FC = () => {
                 ref={(el) => {
                   rowRefs.current[i] = el;
                 }}
-                className="group relative border-b border-border/10 py-8 lg:py-10 2xl:grid 2xl:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] 2xl:gap-x-16"
+                className="group relative border-b border-border/10 py-8 lg:py-10"
               >
                 {/* Repère : expérience liée à la compétence choisie */}
                 {lit && <span className="absolute -left-3 sm:-left-5 top-8 bottom-8 w-0.5 rounded-full bg-accent" aria-hidden="true" />}
 
-                <div>
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-                    <span className="text-content-muted">{exp.period}</span>
-                    <span className="text-accent">{duration(exp.start, exp.end, lang)}</span>
-                    {!exp.end && <span className="px-2 py-0.5 rounded-full text-xs bg-accent/15 text-accent">{t.experience.now}</span>}
-                  </div>
-
-                  <h3 className="mt-2 font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-[-0.03em] leading-tight text-content transition-colors group-hover:text-accent">
-                    {exp.company}
-                  </h3>
-                  <p className="mt-1 text-lg text-content">
-                    {exp.title}
-                    <span className="text-content-faint"> · {exp.contractType}</span>
-                  </p>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+                  <span className="text-content-muted">{exp.period}</span>
+                  <span className="text-accent">{duration(exp.start, exp.end, lang)}</span>
+                  {!exp.end && <span className="px-2 py-0.5 rounded-full text-xs bg-accent/15 text-accent">{t.experience.now}</span>}
                 </div>
 
-                <div>
-                  <p className="mt-3 2xl:mt-0 text-content-muted leading-relaxed max-w-[68ch]">{exp.description}</p>
+                <h3 className="mt-2 font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-[-0.03em] leading-tight text-content transition-colors group-hover:text-accent">
+                  {exp.company}
+                </h3>
+                <p className="mt-1 text-lg text-content">
+                  {exp.title}
+                  <span className="text-content-faint"> · {exp.contractType}</span>
+                </p>
+                <p className="mt-3 text-content-muted leading-relaxed max-w-[62ch]">{exp.description}</p>
 
-                  <div className="relative z-10 mt-4 flex flex-wrap items-center gap-1.5 pointer-events-none">
-                    {chips.map((id) => {
-                      const on = skill === id;
-                      return (
-                        <button
-                          key={id}
-                          type="button"
-                          onClick={() => setSkill(on ? null : id)}
-                          aria-pressed={on}
-                          className={`pointer-events-auto min-h-[32px] px-2.5 rounded-md text-xs border transition-colors ${
-                            on ? 'bg-accent/15 border-accent text-content' : 'border-border/10 text-content-muted hover:border-accent/50 hover:text-content'
-                          }`}
-                        >
-                          {skillLabels.get(id) ?? id}
-                        </button>
-                      );
-                    })}
-                    {skills.length > CHIPS && <span className="px-1 text-xs tabular-nums text-content-faint">+{skills.length - CHIPS}</span>}
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      triggerRef.current = e.currentTarget;
-                      setOpenId(exp.id);
-                    }}
-                    aria-haspopup="dialog"
-                    aria-label={`${t.experienceCarousel.open} : ${exp.company}`}
-                    // Bouton « étiré » : son ::after couvre toute la ligne, la ligne entière ouvre le détail
-                    className="mt-3 inline-flex items-center gap-1.5 min-h-[44px] text-sm font-medium text-accent after:absolute after:inset-0 after:content-['']"
-                  >
-                    {t.experienceCarousel.open}
-                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                  </button>
+                <div className="relative z-10 mt-4 flex flex-wrap items-center gap-1.5 pointer-events-none">
+                  {chips.map((id) => {
+                    const on = skill === id;
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        onClick={() => setSkill(on ? null : id)}
+                        aria-pressed={on}
+                        className={`pointer-events-auto min-h-[32px] px-2.5 rounded-md text-xs border transition-colors ${
+                          on ? 'bg-accent/15 border-accent text-content' : 'border-border/10 text-content-muted hover:border-accent/50 hover:text-content'
+                        }`}
+                      >
+                        {skillLabels.get(id) ?? id}
+                      </button>
+                    );
+                  })}
+                  {skills.length > CHIPS && <span className="px-1 text-xs tabular-nums text-content-faint">+{skills.length - CHIPS}</span>}
                 </div>
+
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    triggerRef.current = e.currentTarget;
+                    setOpenId(exp.id);
+                  }}
+                  aria-haspopup="dialog"
+                  aria-label={`${t.experienceCarousel.open} : ${exp.company}`}
+                  // Bouton « étiré » : son ::after couvre toute la ligne, la ligne entière ouvre le détail
+                  className="mt-3 inline-flex items-center gap-1.5 min-h-[44px] text-sm font-medium text-accent after:absolute after:inset-0 after:content-['']"
+                >
+                  {t.experienceCarousel.open}
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </button>
               </li>
             );
           })}

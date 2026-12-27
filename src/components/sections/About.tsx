@@ -8,7 +8,6 @@ import SectionHeader from '../ui/SectionHeader';
 /* ─────────────────────────────────────────────
    À propos, comme une courte présentation : une phrase d'ouverture,
    puis des chapitres reliés par un câble qui se trace au scroll.
-   Grand écran : langues et loisirs passent dans une colonne à droite.
 ───────────────────────────────────────────── */
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -23,18 +22,17 @@ const INTERESTS = [
   { key: 'tech', icon: Cpu },
 ] as const;
 
-/** `side` : sur grand écran, chapitre de la colonne de droite, hors du câble */
-const Chapter: React.FC<{ title: string; side?: boolean; children: React.ReactNode }> = ({ title, side = false, children }) => {
+const Chapter: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => {
   const reduced = useReducedMotion();
   return (
     <motion.li
-      className={`relative pl-9 sm:pl-12 grid md:grid-cols-[13rem_minmax(0,1fr)] gap-x-10 gap-y-3 ${side ? 'lg:grid-cols-[20rem_minmax(0,1fr)] xl:pl-0 xl:grid-cols-1' : 'lg:grid-cols-[20rem_minmax(0,1fr)] xl:grid-cols-[15rem_minmax(0,1fr)] 2xl:grid-cols-[18rem_minmax(0,1fr)]'}`}
+      className="relative pl-9 sm:pl-12 grid md:grid-cols-[13rem_minmax(0,1fr)] lg:grid-cols-[20rem_minmax(0,1fr)] gap-x-10 gap-y-3"
       initial={reduced ? false : 'off'}
       whileInView="on"
       viewport={{ once: true, amount: 0.5 }}
     >
       {/* Nœud du câble : s'allume quand le chapitre arrive à l'écran */}
-      <span className={`absolute left-0 top-2 w-4 h-4 rounded-full border-2 border-border-strong bg-surface ${side ? 'xl:hidden' : ''}`} aria-hidden="true">
+      <span className="absolute left-0 top-2 w-4 h-4 rounded-full border-2 border-border-strong bg-surface" aria-hidden="true">
         <motion.span
           className="absolute inset-0.5 rounded-full bg-accent"
           variants={{ off: { scale: 0 }, on: { scale: 1 } }}
@@ -63,7 +61,7 @@ const About: React.FC = () => {
 
   return (
     <section id="about" className="py-24">
-      <div className="max-w-page mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <SectionHeader title={about.title} />
 
         <motion.p
@@ -76,7 +74,7 @@ const About: React.FC = () => {
           {about.lead}
         </motion.p>
 
-        <div ref={listRef} className="relative mt-14 space-y-12 lg:space-y-14 xl:space-y-0 xl:grid xl:grid-cols-[minmax(0,1fr)_22rem] 2xl:grid-cols-[minmax(0,1fr)_28rem] xl:gap-x-16 2xl:gap-x-24">
+        <div ref={listRef} className="relative mt-14">
           <span className="absolute left-[7px] top-3 bottom-0 w-0.5 bg-border/10" aria-hidden="true" />
           <motion.span
             className="absolute left-[7px] top-3 bottom-0 w-0.5 origin-top bg-accent/70"
@@ -91,10 +89,8 @@ const About: React.FC = () => {
                 {c.note && <p className="mt-3 font-medium text-content">{c.note}</p>}
               </Chapter>
             ))}
-          </ol>
 
-          <ul className="space-y-12 lg:space-y-14 xl:!mt-0">
-            <Chapter title={about.languages.title} side>
+            <Chapter title={about.languages.title}>
               <ul className="flex flex-wrap gap-x-14 gap-y-6">
                 {t.certs.items.map((c) => (
                   <li key={c.id} className="flex items-center gap-4">
@@ -114,7 +110,7 @@ const About: React.FC = () => {
               </ul>
             </Chapter>
 
-            <Chapter title={about.interests.title} side>
+            <Chapter title={about.interests.title}>
               <ul className="space-y-3">
                 {INTERESTS.map(({ key, icon: Icon }) => (
                   <li key={key} className="flex items-start gap-3 text-content-muted">
@@ -127,7 +123,7 @@ const About: React.FC = () => {
                 ))}
               </ul>
             </Chapter>
-          </ul>
+          </ol>
         </div>
       </div>
     </section>

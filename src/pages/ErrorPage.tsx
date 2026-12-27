@@ -24,7 +24,7 @@ const ErrorPage: React.FC = () => {
   }, [lang, code, t]);
 
   return (
-    <div className="min-h-[100svh] flex flex-col max-w-page mx-auto px-5 sm:px-8 lg:px-12">
+    <div className="min-h-[100svh] flex flex-col max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
       <header className="flex items-center justify-between py-4">
         <a href={HOME} className="min-h-[44px] inline-flex items-center font-display font-bold text-lg text-content hover:text-accent transition-colors">
           {t.nav.brand}

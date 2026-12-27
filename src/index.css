@@ -117,13 +117,6 @@
     scroll-behavior: smooth;
   }
 
-  /* Grand écran en paysage : tout grandit un peu, pour remplir l'espace sans allonger les lignes */
-  @media (min-width: 1600px) and (min-height: 850px) {
-    html {
-      font-size: 112.5%;
-    }
-  }
-
   /* Pendant l'intro : pas de défilement */
   html.intro-on {
     overflow: hidden;
