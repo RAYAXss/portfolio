@@ -30,9 +30,10 @@ src/
 ├── hooks/                           # useScrollSpy · useShortScreen (téléphone couché → grille) · useLanguage · useTheme · useReducedMotion
 ├── data/                            # ✏️ TOUTES les données métier (doublées FR/EN)
 │   ├── experiences.ts               # getExperiences(lang)
-│   ├── projects.ts                  # getProjects(lang) — base commune + textes FR/EN ; rapports PDF publics dans public/docs/projects/
+│   ├── projects.ts                  # getProjects(lang) — base commune (domains : domaine + spécialités, plusieurs possibles) + textes FR/EN ; rapports PDF publics dans public/docs/projects/
 │   ├── comfyui.ts                   # getComfyUIWorkflows(lang)
-│   ├── skillLinks.ts                # compétence (id de skills.groups[].items[].id) → ids d'expériences
+│   ├── skillLinks.ts                # compétence (id de skills.groups[].items[].id) → expériences, école (ESIEA) et projets
+│   ├── domains.ts                   # couleur de chaque domaine (tokens --domain-*), partagée par Compétences et Projets
 │   ├── ondine.ts                    # image Ondine (public/images/ondine.webp) + vrais réglages de génération
 │   ├── localAI.ts                   # getLocalAI(lang) : sources de modèles, CPU/GPU, optimisation (faits datés)
 │   ├── cyberImpact.ts               # getCyberImpact(lang) : section Cyber (avant/maintenant)
@@ -45,10 +46,10 @@ src/
 ├── pages/                           # HomePage (page unique, les autres adresses y ramènent) · HardwarePage (/materiel, seule page à part : « quel modèle pour ma machine », lien en haut à droite du Studio IA) · ErrorPage (404, et 403 pour les adresses sensibles ; pas de robots.txt : il ramène à l'accueil)
 └── components/
     ├── layout/      Navigation.tsx · SectionMenu.tsx (menu des sections + fenêtre de contact) · Footer.tsx · LegalPanel.tsx (mentions légales, confidentialité, crédits : à tenir à jour si un service tiers, cookie ou formulaire est ajouté) · Intro.tsx (le logo Q s'écrit puis rejoint la barre du haut, 1×/session) · LatentGrain.tsx (grain qui se « débruite » au scroll)
-    ├── sections/    Hero · About · Skills · Experience (liste au scroll, année épinglée + détail ; jamais de lieu ni de photo de site) · Projects (filtre + roue verticale de cartes au scroll) · Studio (hub IA à onglets : t2i, i2v, i3d, modèles sûrs, CPU/GPU) · Cyber (impact sur le SI, avant/maintenant) · Contact
+    ├── sections/    Hero (métier GRC dans le titre) · About · Skills (tableau de câblage compétences ↔ lieux de pratique) · Experience (liste au scroll, année épinglée + détail ; jamais de lieu ni de photo de site) · Projects (filtre épinglé domaine → spécialité + roue verticale de cartes au scroll) · Studio (hub IA à onglets : t2i, i2v, i3d, modèles sûrs, CPU/GPU) · Cyber (impact sur le SI, avant/maintenant) · Contact
     ├── generative/  LatentReveal.tsx (débruitage simulé d'une vraie image, canvas 2D) · MeshReveal.tsx (OBJ : bruit → voxels → mesh, three.js, en lazy)
     ├── studio/      NodeFlow.tsx (workflow en 4-5 nœuds, sans interaction) · HardwareGuide.tsx (contenu de /materiel)
-    ├── ui/          Button · Logo (tracé dans data/logo.ts) · SectionHeader · FilterPills (filtre compact) · SidePanel (panneau modal depuis la droite) · ContactDialog (fenêtre de contact) · ErrorBoundary (à mettre autour de tout composant `lazy` : sinon un fichier introuvable efface la page) · Tabs (onglets ?param=) · LanguageToggle · ThemeToggle
+    ├── ui/          Button · Logo (tracé dans data/logo.ts) · SectionHeader · FilterPills (filtre compact ; téléphone : `segmented` ou `scroll`) · SidePanel (panneau modal depuis la droite) · ContactDialog (fenêtre de contact) · ErrorBoundary (à mettre autour de tout composant `lazy` : sinon un fichier introuvable efface la page) · Tabs (onglets ?param=) · LanguageToggle · ThemeToggle
     ├── three/       cssColor.ts (lecture des tokens CSS)
     └── reactbits/   SplitText · SpotlightCard
 ```
@@ -73,6 +74,10 @@ src/
 ## Direction artistique « Espace latent »
 
 - Le site raconte la génération d'une image : grain qui se débruite au scroll, nœuds et câbles ComfyUI comme fil conducteur, Ondine (Guilty Species) en pièce maîtresse.
+- Le métier affiché est la **GRC** (gouvernance, risques, conformité) : hero, Compétences, pied de page.
+- Largeur : contenu centré en `max-w-7xl`, même sur grand écran (une version pleine largeur a été essayée puis écartée).
+- Pas de texte qui explique comment utiliser le site (« faites défiler », « choisissez… ») : l'interface doit se comprendre seule.
+- Une couleur par domaine (`--domain-*`), la même dans Compétences et Projets.
 - Hero typographique, sans image ni décor : nom, métier, une phrase, deux actions, trois repères. Pas de style « verre » ni de batch de projets.
 - Mise en page éditoriale **alignée à gauche** (pas de section centrée). Titres en `font-display`, `font-mono` réservé aux données (étapes, scores, paramètres).
 - Un titre de section se révèle par masque (`SectionHeader`) ; pas de révélation lettre par lettre, pas d'eyebrow au-dessus des titres.

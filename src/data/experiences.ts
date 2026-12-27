@@ -73,7 +73,9 @@ const experiencesFR: ExperienceText[] = [
     responsibilities: [
       "Recueil des besoins auprès de radiologues/cliniciens, rédaction de spécifications",
       "Animation d'ateliers, formation et support utilisateurs",
-      "Préparation de données DICOM, développement IA (segmentation TensorFlow)"
+      "Anonymisation et préparation des fichiers DICOM (IRM)",
+      "Entraînement d'un modèle de segmentation en Python (TensorFlow)",
+      "Suivi du projet sous Trello"
     ]
   },
   {
@@ -152,7 +154,9 @@ const experiencesEN: ExperienceText[] = [
     responsibilities: [
       "Requirements gathering from radiologists/clinicians, specifications writing",
       "Workshop facilitation, user training and support",
-      "DICOM data preparation, AI development (TensorFlow segmentation)"
+      "Anonymisation and preparation of DICOM files (MRI)",
+      "Training a segmentation model in Python (TensorFlow)",
+      "Project tracking in Trello"
     ]
   },
   {

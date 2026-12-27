@@ -1,9 +1,11 @@
 import type { Language } from '../types/language';
-import type { Project, ProjectCategory, ProjectLink } from '../types/project';
+import type { Project, ProjectDomain, ProjectLink } from '../types/project';
 
 /*
- * Projets : la partie commune (catégorie, liens, captures, outils) est écrite une fois,
+ * Projets : la partie commune (domaines, liens, captures, outils) est écrite une fois,
  * les textes sont doublés FR / EN.
+ * domains : un projet peut relever de plusieurs domaines, le premier est le principal ;
+ * les libellés des spécialités sont dans projects.specialties (fr.json / en.json).
  * Pour ajouter un rapport ou un mémoire : déposer le PDF dans public/docs/projects/
  * puis ajouter { kind: 'report', url: file('docs/projects/nom.pdf') } dans links.
  */
@@ -13,7 +15,7 @@ const img = (name: string) => file(`images/${name}`);
 
 interface ProjectBase {
   id: string;
-  category: ProjectCategory;
+  domains: ProjectDomain[];
   techStack: string[];
   images: string[];
   links: ProjectLink[];
@@ -25,7 +27,7 @@ type ProjectText = Pick<Project, 'title' | 'summary' | 'description' | 'highligh
 const base: ProjectBase[] = [
   {
     id: 'guilty-species',
-    category: 'dev',
+    domains: [{ category: 'dev', specialties: ['game', 'web'] }],
     techStack: ['React', 'TypeScript', 'three.js', 'Vite', 'Vitest'],
     images: [img('guilty-species-preview.png')],
     links: [
@@ -35,7 +37,7 @@ const base: ProjectBase[] = [
   },
   {
     id: 'timeup',
-    category: 'dev',
+    domains: [{ category: 'dev', specialties: ['game', 'web'] }],
     techStack: ['React', 'TypeScript', 'Tailwind CSS', 'three.js', 'dnd-kit', 'Vitest'],
     images: [img('timesup-preview.png')],
     links: [
@@ -45,7 +47,7 @@ const base: ProjectBase[] = [
   },
   {
     id: 'quiz-maker',
-    category: 'dev',
+    domains: [{ category: 'dev', specialties: ['web', 'realtime'] }],
     techStack: ['Node.js', 'Express', 'Vercel Functions', 'Upstash Redis', 'HTML / CSS / JS'],
     images: [img('quiz-maker-preview.webp')],
     links: [
@@ -55,56 +57,65 @@ const base: ProjectBase[] = [
   },
   {
     id: 'chronos',
-    category: 'cyber',
+    domains: [
+      { category: 'cyber', specialties: ['offensive', 'crypto'] },
+      { category: 'dev', specialties: ['web'] },
+    ],
     techStack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'JWT (jose)', 'bcrypt'],
     images: [img('CHRONOS.png')],
     links: [],
   },
   {
     id: 'cutclips',
-    category: 'dev',
+    domains: [{ category: 'dev', specialties: ['automation'] }],
     techStack: ['Python', 'HTML', 'CSS'],
     images: [img('vertical-clips-preview.png')],
     links: [{ kind: 'code', url: 'https://github.com/RAYAXss/CutClips' }],
   },
   {
     id: 'rootme',
-    category: 'cyber',
+    domains: [{ category: 'cyber', specialties: ['offensive'] }],
     techStack: ['CTF', 'Pentesting'],
     images: [img('rootme-preview.png')],
     links: [{ kind: 'profile', url: 'https://www.root-me.org/RAYAX' }],
   },
   {
     id: 'password-manager',
-    category: 'cyber',
+    domains: [
+      { category: 'cyber', specialties: ['crypto', 'data-protection'] },
+      { category: 'dev', specialties: ['desktop'] },
+    ],
     techStack: ['Python', 'Argon2', 'PBKDF2', 'Fernet (AES)', 'ttkbootstrap'],
-    images: [],
+    images: [img('password-manager-preview.png')],
     links: [],
   },
   {
     id: 'videoloader',
-    category: 'dev',
+    domains: [{ category: 'dev', specialties: ['desktop'] }],
     techStack: ['Python', 'Tkinter'],
     images: [img('video-loader-preview.png')],
     links: [{ kind: 'code', url: 'https://github.com/RAYAXss/VideoLoader' }],
   },
   {
     id: 'disk-analyzer',
-    category: 'dev',
+    domains: [{ category: 'dev', specialties: ['desktop'] }],
     techStack: ['Python', 'Tkinter'],
     images: [img('disk-analyzer-preview.png')],
     links: [{ kind: 'code', url: 'https://github.com/RAYAXss/disk_analyzer' }],
   },
   {
     id: 'local-watermark',
-    category: 'cyber',
+    domains: [
+      { category: 'cyber', specialties: ['data-protection'] },
+      { category: 'dev', specialties: ['web'] },
+    ],
     techStack: ['HTML / CSS / JS', 'pdf-lib'],
     images: [img('local-watermark.png')],
     links: [{ kind: 'code', url: 'https://github.com/RAYAXss/local_watermark' }],
   },
   {
     id: 'drawing-overlay',
-    category: 'dev',
+    domains: [{ category: 'dev', specialties: ['web', 'realtime'] }],
     techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'WebRTC', 'Canvas API'],
     images: [img('drawing-overlay.png')],
     links: [
@@ -114,28 +125,28 @@ const base: ProjectBase[] = [
   },
   {
     id: 'hip-prosthesis',
-    category: 'engineering',
+    domains: [{ category: 'mechanical', specialties: ['cad', 'fem', 'additive', 'lca'] }],
     techStack: [],
     images: [],
     links: [],
   },
   {
     id: 'prosthetic-foot',
-    category: 'engineering',
+    domains: [{ category: 'mechanical', specialties: ['cad', 'fem', 'additive', 'testing'] }],
     techStack: [],
     images: [],
     links: [],
   },
   {
     id: 'vr-unity',
-    category: 'dev',
+    domains: [{ category: 'dev', specialties: ['game', 'xr'] }],
     techStack: ['Unity', 'C#', 'VR'],
     images: [],
     links: [],
   },
   {
     id: 'nao',
-    category: 'engineering',
+    domains: [{ category: 'dev', specialties: ['robotics'] }],
     techStack: ['NAO', 'Python'],
     images: [],
     links: [],

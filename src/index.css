@@ -69,6 +69,12 @@
     --wire-video: 70 210 220;
     --wire-mesh: 200 220 100;
     --wire-neutral: 150 142 140;
+    /* Domaines : une couleur par métier, la même dans Compétences et Projets */
+    --domain-cyber: var(--accent);
+    --domain-offensive: 190 140 255;
+    --domain-dev: 90 170 255;
+    --domain-mechanical: 240 200 80;
+    --domain-delivery: 120 200 130;
   }
 
   [data-theme='light'] {
@@ -99,6 +105,12 @@
     --wire-video: 0 120 135;
     --wire-mesh: 90 120 10;
     --wire-neutral: 122 112 100;
+    /* Domaines : une couleur par métier, la même dans Compétences et Projets */
+    --domain-cyber: var(--accent);
+    --domain-offensive: 110 60 190;
+    --domain-dev: 30 90 190;
+    --domain-mechanical: 140 105 0;
+    --domain-delivery: 30 120 60;
   }
 
   html {
@@ -193,11 +205,15 @@
   mix-blend-mode: overlay;
 }
 
-/* Texture « latente » statique : vignette des projets sans capture */
-.latent-texture {
+/* Planche quadrillée : vignette des projets sans capture, à la couleur du domaine (--hue) */
+.blueprint {
+  background-color: rgb(var(--surface-2));
   background-image:
-    radial-gradient(120% 90% at 15% 10%, rgb(var(--accent) / 0.18), transparent 60%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 -0.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    linear-gradient(rgb(var(--hue) / 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--hue) / 0.16) 1px, transparent 1px),
+    radial-gradient(90% 90% at 50% 40%, rgb(var(--hue) / 0.2), transparent 70%);
+  background-size: 24px 24px, 24px 24px, 100% 100%;
+  background-position: center;
 }
 
 /* Curseur d'étapes du Studio : piste remplie jusqu'à la valeur (--pct) */
@@ -224,6 +240,26 @@
   border-radius: 999px;
   background: rgb(var(--surface));
   border: 2px solid rgb(var(--accent));
+}
+
+/* Signal qui parcourt un câble de compétence (pathLength = 1) ; en pause hors écran */
+.cable-pulse {
+  stroke-dasharray: 0.035 1;
+  stroke-dashoffset: 1.035;
+  animation: cable-pulse var(--pulse-duration, 5s) linear var(--pulse-delay, 0s) infinite;
+}
+@keyframes cable-pulse {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Rangée de filtres qui défile au doigt : pas de barre visible */
+.scroll-row {
+  scrollbar-width: none;
+}
+.scroll-row::-webkit-scrollbar {
+  display: none;
 }
 
 .contact-dialog::backdrop {

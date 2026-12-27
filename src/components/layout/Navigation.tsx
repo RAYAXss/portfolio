@@ -67,7 +67,7 @@ const Navigation: React.FC = () => {
           </Link>
 
           {/* Right: Theme, Language, menu des sections */}
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-2 min-[360px]:space-x-4">
             <ThemeToggle />
             <LanguageToggle />
 
