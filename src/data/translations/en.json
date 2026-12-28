@@ -18,7 +18,6 @@
     "title": "GRC Cybersecurity Engineer",
     "viewProjects": "View Projects",
     "contactMe": "Contact Me",
-    "pitch": "I connect data, AI and security to make cyber clear and measurable.",
     "facts": [
       {
         "label": "Now",
@@ -99,6 +98,7 @@
       {
         "id": "grc",
         "title": "GRC & Compliance",
+        "short": "GRC",
         "role": "My job: framing risks and bringing the information system to compliance.",
         "items": [
           {
@@ -138,6 +138,7 @@
       {
         "id": "tech",
         "title": "Technical security",
+        "short": "Technical",
         "role": "Understanding attacks, to judge a risk on solid ground.",
         "items": [
           {
@@ -169,6 +170,7 @@
       {
         "id": "data",
         "title": "Data & Cloud",
+        "short": "Data",
         "role": "Collecting and joining the data behind the indicators.",
         "items": [
           {
@@ -220,6 +222,7 @@
       {
         "id": "pm",
         "title": "Delivery",
+        "short": "Delivery",
         "role": "Moving topics forward with teams and tracking where we stand.",
         "items": [
           {
@@ -358,11 +361,7 @@
       "t2i": "Text → Image",
       "i2v": "Image → Video",
       "i3d": "Image → 3D"
-    },
-    "hardwareCta": "Which model for my machine?"
-  },
-  "hardwarePage": {
-    "back": "Back to the portfolio"
+    }
   },
   "experienceCarousel": {
     "skills": "Skills used",

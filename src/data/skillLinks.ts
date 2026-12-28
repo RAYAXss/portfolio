@@ -73,3 +73,6 @@ export const proofsForSkill = (skillId: string): ProofId[] => [
   ...(skillTraining.includes(skillId) ? (['esiea'] as const) : []),
   ...(skillProjects[skillId]?.length ? (['projects'] as const) : []),
 ];
+
+/** Nom court d'une entreprise (id d'expérience) quand le nom complet ne tient pas sur téléphone. */
+export const shortCompany: Record<number, string> = { 1: 'AMADEUS', 2: 'ME3D Graft' };

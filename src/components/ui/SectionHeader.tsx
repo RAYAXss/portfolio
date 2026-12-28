@@ -23,7 +23,7 @@ const SectionHeader: React.FC<SectionHeaderProps> = ({ title, lead, className = 
   const reduced = useReducedMotion();
 
   return (
-    <div className={`mb-12 ${className}`}>
+    <div className={`mb-8 sm:mb-12 ${className}`}>
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-3xl">
           {/* Le déclencheur est le titre entier : la ligne masquée, elle, n'intersecte jamais tant qu'elle est cachée */}
@@ -60,7 +60,7 @@ const SectionHeader: React.FC<SectionHeaderProps> = ({ title, lead, className = 
 
       {/* Câble : un filet avec un nœud au départ, tracé de gauche à droite */}
       {wire && (
-      <div className="relative mt-8 [@media(max-height:700px)]:mt-4 flex items-center" aria-hidden="true">
+      <div className="relative mt-5 sm:mt-8 [@media(max-height:700px)]:mt-4 flex items-center" aria-hidden="true">
         <span className="w-2 h-2 rounded-full bg-accent shrink-0" />
         <motion.span
           className="h-px flex-1 origin-left bg-gradient-to-r from-accent/70 via-border/20 to-transparent"

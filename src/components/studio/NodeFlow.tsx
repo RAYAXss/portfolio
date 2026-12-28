@@ -16,7 +16,7 @@ const color = (type: WireType) => `rgb(var(--wire-${type}))`;
 const Wire: React.FC<{ type: WireType; down: boolean; moving: boolean }> = ({ type, down, moving }) => {
   const [from, to] = down ? [PORT, PORT + DROP] : [PORT + DROP, PORT];
   const across = `M0,${from} C24,${from} 16,${to} 40,${to}`;
-  const below = 'M22,0 V24';
+  const below = 'M22,0 V18';
   const draw = (d: string) => (
     <>
       <path d={d} fill="none" stroke={color(type)} strokeWidth={2} />
@@ -30,7 +30,7 @@ const Wire: React.FC<{ type: WireType; down: boolean; moving: boolean }> = ({ ty
   return (
     <span aria-hidden="true" className="shrink-0">
       <svg width="40" height="72" className="hidden lg:block overflow-visible">{draw(across)}</svg>
-      <svg width="44" height="24" className="block lg:hidden overflow-visible">{draw(below)}</svg>
+      <svg width="44" height="18" className="block lg:hidden overflow-visible">{draw(below)}</svg>
     </span>
   );
 };
@@ -52,8 +52,8 @@ const NodeFlow: React.FC<{ nodes: WorkflowNode[]; label: string; /** nœud en co
               i === active ? 'border-accent' : 'border-border-strong'
             }`}
           >
-            <p className="px-3.5 h-11 flex items-center border-b border-border/10 text-sm font-semibold text-content">{n.label}</p>
-            <p className="px-3.5 py-3 lg:min-h-[4.5rem] text-sm leading-snug text-content-muted">{n.text}</p>
+            <p className="px-3.5 pt-2.5 lg:pt-0 lg:h-11 flex items-center lg:border-b border-border/10 text-sm font-semibold text-content">{n.label}</p>
+            <p className="px-3.5 pt-0.5 pb-2.5 lg:py-3 lg:min-h-[4.5rem] text-sm leading-snug text-content-muted">{n.text}</p>
           </div>
           {n.out && i < nodes.length - 1 && <Wire type={n.out} down={i % 2 === 0} moving={!reduced} />}
         </li>

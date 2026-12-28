@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Globe, X } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { useWideScreen } from '../../hooks/useWideScreen';
 import { useParcours } from '../../hooks/useParcours';
 import { getExperiences } from '../../data/experiences';
 import { skillExperiences, skillsForExperience } from '../../data/skillLinks';
@@ -103,6 +104,7 @@ const ExperienceDetail: React.FC<{ exp: ExperienceType; lang: 'fr' | 'en'; onSki
 const Experience: React.FC = () => {
   const { lang, t } = useLanguage();
   const reduced = useReducedMotion();
+  const wide = useWideScreen();
   const { skill, setSkill, focus } = useParcours();
   const experiences = useMemo(() => getExperiences(lang), [lang]);
   const [active, setActive] = useState(0);
@@ -143,7 +145,7 @@ const Experience: React.FC = () => {
   const year = experiences[active].start.slice(0, 4);
 
   return (
-    <section id="experience" className="py-24">
+    <section id="experience" className="py-14 sm:py-24">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 lg:grid lg:grid-cols-[21rem_minmax(0,1fr)] lg:gap-x-16">
         {/* Titre, épinglé sur grand écran avec l'année en cours de lecture */}
         <div className="lg:sticky lg:top-28 lg:self-start">
@@ -179,12 +181,17 @@ const Experience: React.FC = () => {
             // La compétence choisie passe devant, pour rester visible
             const chips = [...skills].sort((a, b) => Number(b === skill) - Number(a === skill)).slice(0, CHIPS);
             return (
-              <li
+              <motion.li
                 key={exp.id}
+                // Téléphone : chaque expérience arrive au défilement ; grand écran : c'est l'année épinglée qui s'anime
+                initial={reduced || wide ? false : { opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.5, ease: EASE }}
                 ref={(el) => {
                   rowRefs.current[i] = el;
                 }}
-                className="group relative border-b border-border/10 py-8 lg:py-10"
+                className="group relative border-b border-border/10 py-6 sm:py-8 lg:py-10"
               >
                 {/* Repère : expérience liée à la compétence choisie */}
                 {lit && <span className="absolute -left-3 sm:-left-5 top-8 bottom-8 w-0.5 rounded-full bg-accent" aria-hidden="true" />}
@@ -238,7 +245,7 @@ const Experience: React.FC = () => {
                   {t.experienceCarousel.open}
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                 </button>
-              </li>
+              </motion.li>
             );
           })}
         </ol>

@@ -1,6 +1,4 @@
 import React, { Suspense, lazy, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Cpu } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { getComfyUIWorkflows } from '../../data/comfyui';
@@ -19,7 +17,6 @@ const MeshReveal = lazy(() => import('../generative/MeshReveal'));
 /* ─────────────────────────────────────────────
    Studio IA : hub unique de l'IA sur l'accueil, en onglets (?studio=).
    Chaque workflow = une phrase, quelques nœuds, et une démo quand il y en a une.
-   Puis où trouver des modèles sûrs et comment exploiter sa machine.
 ───────────────────────────────────────────── */
 
 const textLink =
@@ -225,21 +222,9 @@ const Studio: React.FC = () => {
   ];
 
   return (
-    <section id="studio" className="py-24">
+    <section id="studio" className="py-14 sm:py-24">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <SectionHeader
-          title={t.studio.title}
-          lead={t.studio.lead}
-          aside={
-            <Link
-              to="/materiel"
-              className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full border border-border-strong text-sm text-content shrink-0 hover:border-accent hover:text-accent transition-colors"
-            >
-              <Cpu className="w-4 h-4" aria-hidden="true" />
-              {t.studio.hardwareCta}
-            </Link>
-          }
-        />
+        <SectionHeader title={t.studio.title} lead={t.studio.lead} />
         <Tabs param="studio" ariaLabel={t.studio.tabsLabel} items={tabs}>
           {(id) => tabs.find((tab) => tab.id === id)?.panel}
         </Tabs>

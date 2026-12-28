@@ -18,7 +18,6 @@
     "title": "Ingénieur cybersécurité GRC",
     "viewProjects": "Voir mes projets",
     "contactMe": "Me contacter",
-    "pitch": "Je relie data, IA et sécurité pour rendre la cyber claire et mesurable.",
     "facts": [
       {
         "label": "Aujourd'hui",
@@ -99,6 +98,7 @@
       {
         "id": "grc",
         "title": "GRC & Conformité",
+        "short": "GRC",
         "role": "Mon métier : cadrer les risques et amener le SI à la conformité.",
         "items": [
           {
@@ -138,6 +138,7 @@
       {
         "id": "tech",
         "title": "Sécurité technique",
+        "short": "Technique",
         "role": "Comprendre les attaques, pour juger un risque sur du concret.",
         "items": [
           {
@@ -169,6 +170,7 @@
       {
         "id": "data",
         "title": "Data & Cloud",
+        "short": "Data",
         "role": "Collecter et croiser les données derrière les indicateurs.",
         "items": [
           {
@@ -220,6 +222,7 @@
       {
         "id": "pm",
         "title": "Pilotage",
+        "short": "Pilotage",
         "role": "Faire avancer les sujets avec les équipes et suivre où on en est.",
         "items": [
           {
@@ -358,11 +361,7 @@
       "t2i": "Texte → Image",
       "i2v": "Image → Vidéo",
       "i3d": "Image → 3D"
-    },
-    "hardwareCta": "Quel modèle pour ma machine ?"
-  },
-  "hardwarePage": {
-    "back": "Retour au portfolio"
+    }
   },
   "experienceCarousel": {
     "skills": "Compétences mobilisées",

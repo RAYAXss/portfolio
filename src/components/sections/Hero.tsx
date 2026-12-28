@@ -13,7 +13,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 /* ─────────────────────────────────────────────
    Hero typographique, aligné à gauche : le nom sur toute la largeur et, dans le même titre,
    le métier (GRC).
-   Puis à gauche une phrase et les actions, à droite trois repères
+   Puis à gauche les actions, à droite trois repères
    (où je suis, ce que j'étudie, où je suis passé). Pas d'image ni de décor.
 ───────────────────────────────────────────── */
 
@@ -60,7 +60,7 @@ const Hero: React.FC = () => {
   });
 
   return (
-    <section id="hero" className="relative min-h-[100svh] flex items-center pt-24 pb-12">
+    <section id="hero" className="relative min-h-[100svh] flex items-center pt-24 pb-10 sm:pb-12">
       <div className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <h1 className="font-display text-content">
           <span className="flex flex-col lg:flex-row lg:gap-x-[0.24em] font-extrabold tracking-[-0.045em] leading-[0.9] text-[clamp(3.5rem,min(15vw,18svh),8rem)] lg:text-[min(10.6vw,9rem)]">
@@ -78,13 +78,9 @@ const Hero: React.FC = () => {
           </span>
         </h1>
 
-        <div className="mt-8 lg:mt-12 grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] gap-x-20 gap-y-12 items-start">
+        <div className="mt-8 lg:mt-12 grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] gap-x-20 gap-y-8 sm:gap-y-12 items-start">
           <div>
-            <motion.p {...fade(0.6)} className="text-lg md:text-xl text-content-muted leading-relaxed max-w-[42ch]">
-              {t.hero.pitch}
-            </motion.p>
-
-            <motion.div {...fade(0.68)} className="mt-8 flex flex-wrap items-center gap-3">
+            <motion.div {...fade(0.6)} className="flex flex-wrap items-center gap-3">
               <Button variant="primary" onClick={() => scrollTo('projects')}>
                 {t.hero.viewProjects}
               </Button>
@@ -109,12 +105,20 @@ const Hero: React.FC = () => {
             </motion.div>
           </div>
 
-          <motion.dl {...fade(0.76)} className="border-t border-border/10">
+          <motion.dl {...fade(0.68)} className="border-t border-border/10">
             {t.hero.facts.map((f) => (
-              <div key={f.label} className="grid grid-cols-[7rem_minmax(0,1fr)] gap-4 py-4 border-b border-border/10">
+              <div key={f.label} className="grid grid-cols-[6rem_minmax(0,1fr)] sm:grid-cols-[7rem_minmax(0,1fr)] gap-4 py-3.5 sm:py-4 border-b border-border/10">
                 <dt className="text-sm text-content-faint pt-0.5">{f.label}</dt>
                 <dd>
-                  <span className="block font-medium text-content">{f.value}</span>
+                  <span className="block font-medium text-content">
+                    {/* Un nom ne se coupe pas en deux (AP-HP) */}
+                    {f.value.split(', ').map((name, i) => (
+                      <React.Fragment key={name}>
+                        {i > 0 && ', '}
+                        <span className="whitespace-nowrap">{name}</span>
+                      </React.Fragment>
+                    ))}
+                  </span>
                   {f.detail && <span className="block text-sm text-content-muted">{f.detail}</span>}
                 </dd>
               </div>

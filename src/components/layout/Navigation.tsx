@@ -59,9 +59,9 @@ const Navigation: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Left: Name → Home link */}
-          <Link to="/" className="flex items-center gap-2.5 min-h-[44px]">
+          <Link to="/" aria-label={translations.nav.brand} className="flex items-center gap-2.5 min-h-[44px]">
             <Logo id="nav-logo" className="w-8 h-8 shrink-0" />
-            <span className="font-display font-bold tracking-[-0.02em] text-content text-base sm:text-lg whitespace-nowrap">
+            <span className="hidden min-[350px]:inline font-display font-bold tracking-[-0.02em] text-content text-base sm:text-lg whitespace-nowrap">
               {translations.nav.brand}
             </span>
           </Link>

@@ -12,13 +12,14 @@ import { proofsForSkill, skillProjects } from '../../data/skillLinks';
 import type { ProofId } from '../../data/skillLinks';
 import { skillGroupHue } from '../../data/domains';
 import SectionHeader from '../ui/SectionHeader';
+import SkillsMobile from './SkillsMobile';
 
 /* ─────────────────────────────────────────────
    Compétences : un tableau de câblage. À gauche, les compétences par domaine (la GRC d'abord,
    c'est le métier) ; à droite, les endroits où elles ont servi (expériences, école, projets).
    Les câbles relient les deux, à la couleur du domaine. Choisir une compétence suit ses câbles
    et allume les expériences liées plus bas (ParcoursContext) ; choisir un lieu fait l'inverse.
-   Téléphone : pas de câbles, les lieux s'affichent sous chaque domaine.
+   Téléphone et tablette : même principe, un domaine à la fois (SkillsMobile).
 ───────────────────────────────────────────── */
 
 const groupIcons: Record<string, LucideIcon> = {
@@ -167,7 +168,7 @@ const Skills: React.FC = () => {
         type="button"
         onClick={(e) => openProject(id, e.currentTarget)}
         aria-haspopup="dialog"
-        className="inline-flex items-center gap-1 min-h-[44px] lg:min-h-[32px] px-3 lg:px-2.5 rounded-md border border-[rgb(var(--hue)/0.5)] bg-surface text-sm lg:text-xs text-content hover:bg-[rgb(var(--hue)/0.14)] transition-colors"
+        className="inline-flex items-center gap-1 min-h-[32px] px-2.5 rounded-md border border-[rgb(var(--hue)/0.5)] bg-surface text-xs text-content hover:bg-[rgb(var(--hue)/0.14)] transition-colors"
       >
         {projectTitles.get(id)}
         <ArrowUpRight className="w-3.5 h-3.5 text-[rgb(var(--hue))]" aria-hidden="true" />
@@ -182,15 +183,19 @@ const Skills: React.FC = () => {
     : '';
 
   return (
-    <section id="skills" className="py-24">
+    <section id="skills" className="py-14 sm:py-24">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <SectionHeader title={t.skills.title} lead={t.skills.lead} wire={false} className="lg:!mb-9" />
         <p className="sr-only" aria-live="polite">{status}</p>
 
-        <div ref={boardRef} className="relative lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-x-28 xl:gap-x-36">
+        <div className="lg:hidden">
+          <SkillsMobile proofs={proofs} projectTitles={projectTitles} icons={groupIcons} />
+        </div>
+
+        <div ref={boardRef} className="relative hidden lg:grid grid-cols-[minmax(0,1fr)_20rem] gap-x-28 xl:gap-x-36">
           {/* Câbles */}
           {geo && (
-            <svg className="hidden lg:block absolute inset-0 w-full h-full overflow-visible pointer-events-none" fill="none" aria-hidden="true">
+            <svg className="absolute inset-0 w-full h-full overflow-visible pointer-events-none" fill="none" aria-hidden="true">
               {trunks.map(([key, { group, proof: p, count }], i) => {
                 const from = geo.groups[group];
                 const to = geo.proofs[p];
@@ -245,14 +250,10 @@ const Skills: React.FC = () => {
           )}
 
           {/* Domaines et compétences */}
-          <div ref={columnRef} className="relative space-y-12 lg:space-y-8">
+          <div ref={columnRef} className="relative space-y-8">
             {groups.map((g) => {
               const Icon = groupIcons[g.id] ?? ShieldCheck;
               const main = g.id === 'grc';
-              const groupProofs = proofs.filter((p) => links.some((l) => l.group === g.id && l.proof === p.id));
-              // Téléphone : la compétence choisie dans ce domaine réduit la liste à ses propres lieux
-              const chosen = skill && g.items.some((i) => i.id === skill) ? skill : null;
-              const shown = chosen ? groupProofs.filter((p) => proofsForSkill(chosen).includes(p.id)) : groupProofs;
               return (
                 <div key={g.id} style={hueStyle(g.id)}>
                   <h3 ref={register(`group:${g.id}`)} className="flex items-center gap-3">
@@ -261,7 +262,7 @@ const Skills: React.FC = () => {
                       {g.title}
                     </span>
                     {/* Sortie du domaine : les câbles partent d'ici */}
-                    <span className="hidden lg:flex flex-1 items-center" aria-hidden="true">
+                    <span className="flex flex-1 items-center" aria-hidden="true">
                       <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[rgb(var(--hue)/0.6)]" />
                       <span className="w-2 h-2 -mr-1 rounded-full bg-[rgb(var(--hue))]" />
                     </span>
@@ -279,7 +280,7 @@ const Skills: React.FC = () => {
                             onClick={() => toggleSkill(item.id)}
                             {...hoverProps({ kind: 'skill', id: item.id })}
                             aria-pressed={skill === item.id}
-                            className={`relative inline-flex items-center min-h-[44px] lg:min-h-[38px] rounded-md border bg-surface-2 transition-colors duration-200 ${
+                            className={`relative inline-flex items-center min-h-[38px] rounded-md border bg-surface-2 transition-colors duration-200 ${
                               main ? 'px-4 text-base font-medium' : 'px-3 text-sm'
                             } ${on ? 'border-[rgb(var(--hue))] text-content' : 'border-border/10 text-content-muted hover:text-content'}`}
                           >
@@ -293,50 +294,13 @@ const Skills: React.FC = () => {
                       );
                     })}
                   </ul>
-
-                  {/* Téléphone et tablette : les lieux, sans câbles */}
-                  <div className="lg:hidden mt-5">
-                    <p className="text-sm text-content-faint">{t.skillsLinks.proofs}</p>
-                    <motion.div
-                      key={chosen ?? 'all'}
-                      initial={reduced ? false : { opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.35, ease: EASE }}
-                      className="mt-2 flex flex-wrap items-center gap-2"
-                    >
-                      {shown.map((p) => {
-                        const { experienceId } = p;
-                        if (experienceId !== undefined) {
-                          return (
-                            <button
-                              key={p.id}
-                              type="button"
-                              onClick={() => focusExperience(experienceId)}
-                              aria-label={`${t.skillsLinks.see} : ${p.name}`}
-                              className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-md border border-[rgb(var(--hue)/0.5)] text-sm text-content"
-                            >
-                              {p.name}
-                              <ArrowDownRight className="w-3.5 h-3.5 text-[rgb(var(--hue))]" aria-hidden="true" />
-                            </button>
-                          );
-                        }
-                        if (p.id === 'projects' && chosen) return <React.Fragment key={p.id}>{projectButtons(chosen)}</React.Fragment>;
-                        return (
-                          <span key={p.id} className="inline-flex items-center gap-1.5 min-h-[44px] px-1 text-sm text-content-muted">
-                            <p.icon className="w-4 h-4 text-[rgb(var(--hue))]" aria-hidden="true" />
-                            {p.name}
-                          </span>
-                        );
-                      })}
-                    </motion.div>
-                  </div>
                 </div>
               );
             })}
           </div>
 
           {/* Lieux de pratique (grand écran) */}
-          <div className="relative hidden lg:block self-center">
+          <div className="relative self-center">
             <div className="flex items-center justify-between h-11 mb-3">
               <h3 className="font-display text-xl font-semibold tracking-[-0.01em] text-content">{t.skillsLinks.proofs}</h3>
               {pinned && (
