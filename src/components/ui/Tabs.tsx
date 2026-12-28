@@ -44,7 +44,7 @@ export const Tabs: React.FC<{
 
   return (
     <div>
-      <div role="tablist" aria-label={ariaLabel} className="flex flex-wrap gap-x-7 gap-y-1 mb-10">
+      <div role="tablist" aria-label={ariaLabel} className="flex justify-between sm:justify-start sm:gap-x-7 mb-8 sm:mb-10">
         {items.map(({ id, label }, i) => {
           const active = id === activeId;
           return (
@@ -58,7 +58,7 @@ export const Tabs: React.FC<{
               tabIndex={active ? 0 : -1}
               onClick={() => select(id)}
               onKeyDown={(e) => onKeyDown(e, i)}
-              className={`min-h-[44px] border-b-2 text-base font-medium transition-colors ${
+              className={`min-h-[44px] border-b-2 text-xs min-[350px]:text-sm min-[390px]:text-[0.95rem] sm:text-base whitespace-nowrap font-medium transition-colors ${
                 active ? 'border-accent text-content' : 'border-transparent text-content-muted hover:text-content'
               }`}
             >

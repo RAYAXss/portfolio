@@ -23,7 +23,7 @@ const Cyber: React.FC = () => {
   const c = getCyberImpact(lang);
 
   return (
-    <section id="cyber" className="py-24">
+    <section id="cyber" className="py-14 sm:py-24">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <SectionHeader title={c.title} lead={c.lead} />
 

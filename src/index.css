@@ -266,3 +266,11 @@
   background: rgb(0 0 0 / 0.55);
   backdrop-filter: blur(4px);
 }
+
+
+/* Téléphone : sections plus serrées, leur titre doit rester sous la barre du haut quand on y va par le menu */
+@media (max-width: 639px) {
+  section[id] {
+    scroll-margin-top: 2rem;
+  }
+}

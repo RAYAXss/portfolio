@@ -6,6 +6,7 @@ import type { LucideIcon } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { useShortScreen } from '../../hooks/useShortScreen';
+import { useWideScreen } from '../../hooks/useWideScreen';
 import { useProjects } from '../../hooks/useProjects';
 import { getProjects } from '../../data/projects';
 import { categoryHue } from '../../data/domains';
@@ -14,6 +15,7 @@ import SectionHeader from '../ui/SectionHeader';
 import FilterPills from '../ui/FilterPills';
 import type { FilterOption } from '../ui/FilterPills';
 import SidePanel from '../ui/SidePanel';
+import ProjectCarousel from './ProjectCarousel';
 
 /* ─────────────────────────────────────────────
    Projets : un filtre à deux niveaux (domaine, puis spécialité) reste épinglé avec les cartes,
@@ -21,7 +23,8 @@ import SidePanel from '../ui/SidePanel';
    Son axe est à droite : les cartes, toujours droites, montent en s'éloignant du texte,
    qui n'est jamais recouvert. Changer de filtre mélange les cartes en pile avant de les redéployer.
    La carte de face s'ouvre dans un panneau qui glisse depuis la droite (texte seul : l'image est déjà sur la carte).
-   Reduced motion : grille simple, sans anneau ni section collante.
+   Téléphone et tablette : cartes à faire glisser au doigt (ProjectCarousel), sans section collante.
+   Reduced motion sur grand écran : grille simple, sans anneau ni section collante.
 ───────────────────────────────────────────── */
 
 type CategoryFilter = 'all' | ProjectCategory;
@@ -76,8 +79,8 @@ const Thumb: React.FC<{ project: Project; className?: string }> = ({ project, cl
   );
 };
 
-/** Domaines d'un projet, chacun avec ses spécialités */
-const Domains: React.FC<{ project: Project; className?: string }> = ({ project, className = '' }) => {
+/** Domaines d'un projet, chacun avec ses spécialités ; `compact` : l'icône seule dit le domaine */
+const Domains: React.FC<{ project: Project; compact?: boolean; className?: string }> = ({ project, compact = false, className = '' }) => {
   const { t } = useLanguage();
   return (
     <ul className={`space-y-1.5 ${className}`} aria-label={t.projectsUi.domains}>
@@ -87,8 +90,10 @@ const Domains: React.FC<{ project: Project; className?: string }> = ({ project, 
           <li key={category} className="flex gap-2.5 text-sm leading-snug" style={hueStyle(category)}>
             <Icon className="mt-px w-4 h-4 shrink-0 text-[rgb(var(--hue))]" aria-hidden="true" />
             <span className="text-content-muted">
-              <span className="font-medium text-content">{t.projects.filters[category]}</span>
-              {' : '}
+              <span className={compact ? 'sr-only' : ''}>
+                <span className="font-medium text-content">{t.projects.filters[category]}</span>
+                {' : '}
+              </span>
               {specialties.map((s) => t.projects.specialties[s]).join(', ')}
             </span>
           </li>
@@ -190,13 +195,13 @@ const FanCard: React.FC<{
   const y = useTransform([pos, spread], ([v, s]: number[]) => radius * Math.sin((index - v) * step) * s);
   const scale = useTransform([pos, spread], ([v, s]: number[]) => (1 - Math.min(Math.abs(index - v), MAX_SIDE) * 0.08) * s + 0.94 * (1 - s));
   const opacity = useTransform(pos, (v) => Math.min(1, Math.max(0, MAX_SIDE + 0.5 - Math.abs(index - v))));
-  // Carte hors champ : retirée du rendu, sinon le téléphone compose les 15 à chaque image
+  // Carte hors champ : retirée du rendu, pour ne pas composer les 15 à chaque image
   const display = useTransform(opacity, (o) => (o > 0 ? 'block' : 'none'));
   const zIndex = useTransform(pos, (v) => 100 - Math.round(Math.abs(index - v) * 10));
 
   return (
     <motion.div
-      className="absolute left-[calc(50%-1.25rem)] lg:left-[42%] top-1/2"
+      className="absolute left-[42%] top-1/2"
       style={{ width, marginLeft: -width / 2, marginTop: -cardHeight(width) / 2, x, y, scale, opacity, zIndex, display }}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -234,9 +239,8 @@ const FanCard: React.FC<{
 const ProjectFan: React.FC<{
   projects: Project[];
   header: React.ReactNode;
-  filters: React.ReactNode;
   onOpen: (p: Project, el: HTMLButtonElement) => void;
-}> = ({ projects, header, filters, onOpen }) => {
+}> = ({ projects, header, onOpen }) => {
   const { t } = useLanguage();
   const trackRef = useRef<HTMLDivElement>(null);
   const wheelRef = useRef<HTMLDivElement>(null);
@@ -252,9 +256,8 @@ const ProjectFan: React.FC<{
     const wheel = wheelRef.current;
     if (!wheel) return;
     const update = () => {
-      const w = window.innerWidth;
       // 0.78 : l'axe est à 42 % de la largeur, au-delà la carte serait coupée à gauche
-      const max = Math.min(w < 640 ? 280 : w < 1024 ? 360 : 460, wheel.clientWidth * 0.78);
+      const max = Math.min(460, wheel.clientWidth * 0.78);
       setCardW(Math.round(Math.min(max, Math.max(150, (wheel.clientHeight * 0.66 - 48) / 0.625))));
     };
     const ro = new ResizeObserver(update);
@@ -304,14 +307,13 @@ const ProjectFan: React.FC<{
   return (
     <div ref={trackRef} style={{ height: `${100 + Math.max(n - 1, 0) * 24}vh` }} className="relative">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
-        <div className="relative max-w-7xl h-full mx-auto px-5 sm:px-8 lg:px-12 pt-[4.75rem] lg:pt-24 pb-5 flex flex-col">
-          {/* Titre épinglé avec les cartes (grand écran) ; le filtre l'est partout */}
-          <div className="hidden lg:block shrink-0">{header}</div>
-          <div className="lg:hidden shrink-0">{filters}</div>
+        <div className="relative max-w-7xl h-full mx-auto px-12 pt-24 pb-5 flex flex-col">
+          {/* Titre et filtre épinglés avec les cartes */}
+          <div className="shrink-0">{header}</div>
 
-          <div className="flex-1 min-h-0 flex flex-col lg:grid lg:grid-cols-[minmax(0,27rem)_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)] gap-4 lg:gap-12 lg:items-center">
+          <div className="flex-1 min-h-0 grid grid-cols-[minmax(0,27rem)_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] gap-12 items-center">
             {/* Texte de la carte de face */}
-            <div className="order-2 lg:order-1 shrink-0" aria-live="polite">
+            <div className="shrink-0" aria-live="polite">
               <p className="font-mono text-xs tabular-nums text-content-faint">
                 {String(Math.min(active, n - 1) + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}
               </p>
@@ -319,20 +321,20 @@ const ProjectFan: React.FC<{
               {current && (
                 <motion.div
                   key={current.id}
-                  className="min-h-[14.5rem] sm:min-h-[12rem] lg:min-h-[17rem]"
+                  className="min-h-[17rem]"
                   initial={{ opacity: 0, y: 10, filter: 'blur(4px)' }}
                   animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                   transition={{ duration: 0.25, ease: EASE }}
                 >
-                  <h3 className="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-content">{current.title}</h3>
+                  <h3 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-content">{current.title}</h3>
                   <p className="mt-1 text-sm text-content-faint">
                     {current.context}
                     {current.status && <span className="ml-2 text-accent">· {current.status}</span>}
                   </p>
-                  <p className="mt-3 text-sm sm:text-base text-content-muted leading-relaxed">{current.summary}</p>
+                  <p className="mt-3 text-base text-content-muted leading-relaxed">{current.summary}</p>
                   <Domains project={current} className="mt-4" />
                   {current.techStack.length > 0 && (
-                    <ul className="mt-4 hidden sm:flex flex-wrap gap-1.5" aria-label={t.projects.stack}>
+                    <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={t.projects.stack}>
                       {current.techStack.map((tech) => (
                         <li key={tech} className="px-2.5 py-1 rounded-md text-xs bg-accent/10 text-accent">
                           {tech}
@@ -342,7 +344,7 @@ const ProjectFan: React.FC<{
                   )}
                 </motion.div>
               )}
-              <div className="mt-4 lg:mt-5 flex items-center gap-3">
+              <div className="mt-5 flex items-center gap-3">
                 <button type="button" onClick={() => goTo(active - 1)} disabled={active === 0} aria-label={t.projectsUi.prev} className={navBtn}>
                   <ArrowUp className="w-4 h-4" />
                 </button>
@@ -365,11 +367,11 @@ const ProjectFan: React.FC<{
             {/* Roue de cartes, fondue en haut et en bas */}
             <div
               ref={wheelRef}
-              className="order-1 lg:order-2 relative -mx-5 sm:mx-0 flex-1 min-h-0 lg:h-full overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_14%,black_86%,transparent)]"
+              className="relative min-h-0 h-full overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_14%,black_86%,transparent)]"
             >
               <span
                 aria-hidden="true"
-                className="absolute top-1/2 left-[calc(50%-1.25rem)] lg:left-[42%] -translate-y-1/2 rounded-full border border-border/15"
+                className="absolute top-1/2 left-[42%] -translate-y-1/2 rounded-full border border-border/15"
                 style={{ width: wheelRadius(cardW) * 2, height: wheelRadius(cardW) * 2 }}
               />
               <AnimatePresence>
@@ -394,9 +396,9 @@ const ProjectFan: React.FC<{
   );
 };
 
-/** Grille simple (reduced motion, téléphone couché) */
+/** Grille simple (grand écran : reduced motion, fenêtre trop basse) */
 const ProjectGrid: React.FC<{ projects: Project[]; onOpen: (p: Project, el: HTMLButtonElement) => void }> = ({ projects, onOpen }) => (
-  <ul className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
+  <ul className="max-w-7xl mx-auto px-12 grid grid-cols-3 gap-x-6 gap-y-10">
     {projects.map((project) => (
       <li key={project.id}>
         <button type="button" onClick={(e) => onOpen(project, e.currentTarget)} aria-haspopup="dialog" className="group block w-full text-left">
@@ -415,7 +417,8 @@ const Projects: React.FC = () => {
   const { lang, t } = useLanguage();
   const reduced = useReducedMotion();
   const short = useShortScreen(560);
-  const flat = reduced || short; // grille au lieu de la roue
+  const wide = useWideScreen();
+  const flat = reduced || short; // grille au lieu de la roue (grand écran)
   const projects = useMemo(() => getProjects(lang), [lang]);
   const [category, setCategory] = useState<CategoryFilter>('all');
   const [specialty, setSpecialty] = useState<SpecialtyFilter>('all');
@@ -469,8 +472,8 @@ const Projects: React.FC = () => {
         mobile="segmented"
         className="lg:justify-end"
       />
-      {/* Hauteur réservée : choisir un domaine ne décale pas les cartes */}
-      <div className="min-h-[44px] sm:min-h-[38px] flex items-center lg:justify-end">
+      {/* Grand écran : hauteur réservée, choisir un domaine ne décale pas les cartes */}
+      <div className="lg:min-h-[38px] flex items-center lg:justify-end">
         {category !== 'all' && (
           <motion.div
             key={category}
@@ -499,16 +502,27 @@ const Projects: React.FC = () => {
       lead={t.projects.lead}
       className="!mb-0 lg:!mb-6"
       wire={false}
-      aside={<div className={flat ? '' : 'hidden lg:block'}>{filters}</div>}
+      aside={<div>{filters}</div>}
     />
   );
 
   return (
-    <section id="projects" className="pt-24 pb-12">
-      {/* Petits écrans et grille : en-tête au-dessus ; grand écran : épinglé avec la roue */}
-      <div className={`max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 ${flat ? 'mb-8' : 'lg:hidden'}`}>{header}</div>
+    <section id="projects" className="pt-14 pb-14 sm:pt-24 lg:pb-12">
+      {/* En-tête au-dessus des cartes, sauf avec la roue où il est épinglé */}
+      {(!wide || flat) && <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 mb-6 lg:mb-8">{header}</div>}
 
-      {flat ? <ProjectGrid projects={visible} onOpen={onOpen} /> : <ProjectFan projects={visible} header={header} filters={filters} onOpen={onOpen} />}
+      {!wide ? (
+        <ProjectCarousel
+          projects={visible}
+          onOpen={onOpen}
+          renderThumb={(p) => <Thumb project={p} className="w-full aspect-[16/10] border-b border-border/10" />}
+          renderDomains={(p) => <Domains project={p} compact />}
+        />
+      ) : flat ? (
+        <ProjectGrid projects={visible} onOpen={onOpen} />
+      ) : (
+        <ProjectFan projects={visible} header={header} onOpen={onOpen} />
+      )}
 
       <AnimatePresence>
         {open && (

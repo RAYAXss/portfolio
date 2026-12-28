@@ -29,7 +29,7 @@ const Contact: React.FC = () => {
   ];
 
   return (
-    <section id="contact" className="py-28">
+    <section id="contact" className="py-16 sm:py-28">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <motion.h2
           className="font-display font-extrabold tracking-[-0.04em] leading-[0.9] text-content text-[clamp(3rem,9vw,6rem)]"
@@ -49,7 +49,7 @@ const Contact: React.FC = () => {
         </motion.h2>
 
         <motion.p
-          className="mt-8 text-lg md:text-xl text-content-muted leading-relaxed max-w-[52ch]"
+          className="mt-5 sm:mt-8 text-lg md:text-xl text-content-muted leading-relaxed max-w-[52ch]"
           initial={reduced ? false : { opacity: 0, filter: 'blur(6px)' }}
           whileInView={{ opacity: 1, filter: 'blur(0px)' }}
           viewport={{ once: true }}
@@ -59,7 +59,7 @@ const Contact: React.FC = () => {
         </motion.p>
 
         <motion.div
-          className="mt-10 flex flex-wrap items-center gap-4"
+          className="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4"
           initial={reduced ? false : { opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -68,7 +68,7 @@ const Contact: React.FC = () => {
           <button
             type="button"
             onClick={() => openContact('message')}
-            className="inline-flex items-center gap-3 min-h-[52px] px-6 rounded-full bg-action text-on-action font-medium hover:opacity-90 transition-opacity"
+            className="inline-flex items-center justify-center gap-3 min-h-[52px] px-6 rounded-full bg-action text-on-action font-medium hover:opacity-90 transition-opacity"
           >
             <Mail className="w-5 h-5" aria-hidden="true" />
             {t.contact.requests.message.label}
@@ -78,7 +78,7 @@ const Contact: React.FC = () => {
               key={kind}
               type="button"
               onClick={() => openContact(kind)}
-              className="inline-flex items-center gap-2 min-h-[52px] px-6 rounded-full border border-border-strong text-content font-medium hover:border-accent hover:text-accent transition-colors"
+              className="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 rounded-full border border-border-strong text-content font-medium hover:border-accent hover:text-accent transition-colors"
             >
               <Icon className="w-5 h-5" aria-hidden="true" />
               {t.contact.requests[kind].label}
@@ -87,7 +87,7 @@ const Contact: React.FC = () => {
           <span className="w-full font-mono text-sm text-content-faint select-all">{EMAIL}</span>
         </motion.div>
 
-        <ul className="mt-14 flex flex-wrap gap-x-8 gap-y-3 border-t border-border/10 pt-8">
+        <ul className="mt-8 sm:mt-14 flex flex-wrap gap-x-6 sm:gap-x-8 gap-y-1 sm:gap-y-3 border-t border-border/10 pt-5 sm:pt-8">
           {socials.map(({ href, icon: Icon, label }) => (
             <li key={label}>
               <a

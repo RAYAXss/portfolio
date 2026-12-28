@@ -60,7 +60,7 @@ const About: React.FC = () => {
   const wire = useSpring(scrollYProgress, { stiffness: 120, damping: 28 });
 
   return (
-    <section id="about" className="py-24">
+    <section id="about" className="py-14 sm:py-24">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <SectionHeader title={about.title} />
 
@@ -74,7 +74,7 @@ const About: React.FC = () => {
           {about.lead}
         </motion.p>
 
-        <div ref={listRef} className="relative mt-14">
+        <div ref={listRef} className="relative mt-10 sm:mt-14">
           <span className="absolute left-[7px] top-3 bottom-0 w-0.5 bg-border/10" aria-hidden="true" />
           <motion.span
             className="absolute left-[7px] top-3 bottom-0 w-0.5 origin-top bg-accent/70"
@@ -82,7 +82,7 @@ const About: React.FC = () => {
             aria-hidden="true"
           />
 
-          <ol className="space-y-12 lg:space-y-14">
+          <ol className="space-y-9 sm:space-y-12 lg:space-y-14">
             {about.chapters.map((c) => (
               <Chapter key={c.title} title={c.title}>
                 <p className="text-base md:text-lg text-content-muted leading-relaxed max-w-[60ch]">{c.text}</p>
