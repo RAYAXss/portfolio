@@ -61,7 +61,7 @@ export const skillProjects: Record<string, string[]> = {
   ctf: ['rootme', 'chronos'],
   pentest: ['rootme'],
   python: ['password-manager', 'cutclips', 'videoloader', 'disk-analyzer', 'nao'],
-  git: ['guilty-species', 'timeup', 'quiz-maker', 'cutclips', 'local-watermark', 'drawing-overlay', 'videoloader', 'disk-analyzer'],
+  git: ['guilty-species', 'blablamime', 'trainup', 'quiz-maker', 'cutclips', 'local-watermark', 'drawing-overlay', 'videoloader', 'disk-analyzer'],
   specs: ['prosthetic-foot'],
 };
 

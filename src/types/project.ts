@@ -2,7 +2,7 @@ export type ProjectCategory = 'cyber' | 'mechanical' | 'dev';
 
 /** Spécialité : le détail à l'intérieur d'un domaine, second niveau du filtre. */
 export type ProjectSpecialty =
-  | 'offensive' | 'crypto' | 'data-protection'
+  | 'offensive' | 'crypto' | 'data-protection' | 'certifications'
   | 'cad' | 'fem' | 'additive' | 'testing' | 'lca'
   | 'web' | 'game' | 'desktop' | 'realtime' | 'automation' | 'xr' | 'robotics';
 
