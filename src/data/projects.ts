@@ -61,7 +61,10 @@ const base: ProjectBase[] = [
     ],
     techStack: ['React', 'TypeScript', 'Vite', 'PWA'],
     images: [img('trainup-preview.webp')],
-    links: [{ kind: 'code', url: 'https://github.com/RAYAXss/TrainUp' }],
+    links: [
+      { kind: 'demo', url: 'https://train-up-three.vercel.app' },
+      { kind: 'code', url: 'https://github.com/RAYAXss/TrainUp' },
+    ],
   },
   {
     id: 'local-watermark',
