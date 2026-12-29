@@ -4,6 +4,7 @@ import type { Project, ProjectDomain, ProjectLink } from '../types/project';
 /*
  * Projets : la partie commune (domaines, liens, captures, outils) est écrite une fois,
  * les textes sont doublés FR / EN.
+ * L'ordre de `base` est celui des cartes : les projets cyber d'abord.
  * domains : un projet peut relever de plusieurs domaines, le premier est le principal ;
  * les libellés des spécialités sont dans projects.specialties (fr.json / en.json).
  * Pour ajouter un rapport ou un mémoire : déposer le PDF dans public/docs/projects/
@@ -26,36 +27,6 @@ type ProjectText = Pick<Project, 'title' | 'summary' | 'description' | 'highligh
 
 const base: ProjectBase[] = [
   {
-    id: 'guilty-species',
-    domains: [{ category: 'dev', specialties: ['game', 'web'] }],
-    techStack: ['React', 'TypeScript', 'three.js', 'Vite', 'Vitest'],
-    images: [img('guilty-species-preview.png')],
-    links: [
-      { kind: 'demo', url: 'https://guilty-species.vercel.app' },
-      { kind: 'code', url: 'https://github.com/RAYAXss/guilty_species' },
-    ],
-  },
-  {
-    id: 'timeup',
-    domains: [{ category: 'dev', specialties: ['game', 'web'] }],
-    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'three.js', 'dnd-kit', 'Vitest'],
-    images: [img('timesup-preview.png')],
-    links: [
-      { kind: 'demo', url: 'https://timesup-dusky.vercel.app' },
-      { kind: 'code', url: 'https://github.com/RAYAXss/timesup' },
-    ],
-  },
-  {
-    id: 'quiz-maker',
-    domains: [{ category: 'dev', specialties: ['web', 'realtime'] }],
-    techStack: ['Node.js', 'Express', 'Vercel Functions', 'Upstash Redis', 'HTML / CSS / JS'],
-    images: [img('quiz-maker-preview.webp')],
-    links: [
-      { kind: 'demo', url: 'https://quiz-maker-alpha-three.vercel.app' },
-      { kind: 'code', url: 'https://github.com/RAYAXss/quiz-maker' },
-    ],
-  },
-  {
     id: 'chronos',
     domains: [
       { category: 'cyber', specialties: ['offensive', 'crypto'] },
@@ -64,13 +35,6 @@ const base: ProjectBase[] = [
     techStack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'JWT (jose)', 'bcrypt'],
     images: [img('CHRONOS.png')],
     links: [],
-  },
-  {
-    id: 'cutclips',
-    domains: [{ category: 'dev', specialties: ['automation'] }],
-    techStack: ['Python', 'HTML', 'CSS'],
-    images: [img('vertical-clips-preview.png')],
-    links: [{ kind: 'code', url: 'https://github.com/RAYAXss/CutClips' }],
   },
   {
     id: 'rootme',
@@ -90,6 +54,63 @@ const base: ProjectBase[] = [
     links: [],
   },
   {
+    id: 'trainup',
+    domains: [
+      { category: 'cyber', specialties: ['certifications'] },
+      { category: 'dev', specialties: ['web'] },
+    ],
+    techStack: ['React', 'TypeScript', 'Vite', 'PWA'],
+    images: [img('trainup-preview.webp')],
+    links: [{ kind: 'code', url: 'https://github.com/RAYAXss/TrainUp' }],
+  },
+  {
+    id: 'local-watermark',
+    domains: [
+      { category: 'cyber', specialties: ['data-protection'] },
+      { category: 'dev', specialties: ['web'] },
+    ],
+    techStack: ['HTML / CSS / JS', 'pdf-lib'],
+    images: [img('local-watermark.png')],
+    links: [{ kind: 'code', url: 'https://github.com/RAYAXss/local_watermark' }],
+  },
+  {
+    id: 'guilty-species',
+    domains: [{ category: 'dev', specialties: ['game', 'web'] }],
+    techStack: ['React', 'TypeScript', 'three.js', 'Vite', 'Vitest'],
+    images: [img('guilty-species-preview.png')],
+    links: [
+      { kind: 'demo', url: 'https://guilty-species.vercel.app' },
+      { kind: 'code', url: 'https://github.com/RAYAXss/guilty_species' },
+    ],
+  },
+  {
+    id: 'blablamime',
+    domains: [{ category: 'dev', specialties: ['game', 'web'] }],
+    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'three.js', 'dnd-kit', 'Vitest'],
+    images: [img('blablamime-preview.webp')],
+    links: [
+      { kind: 'demo', url: 'https://blablamime.vercel.app' },
+      { kind: 'code', url: 'https://github.com/RAYAXss/Blablamime' },
+    ],
+  },
+  {
+    id: 'quiz-maker',
+    domains: [{ category: 'dev', specialties: ['web', 'realtime'] }],
+    techStack: ['Node.js', 'Express', 'Vercel Functions', 'Upstash Redis', 'HTML / CSS / JS'],
+    images: [img('quiz-maker-preview.webp')],
+    links: [
+      { kind: 'demo', url: 'https://quiz-maker-alpha-three.vercel.app' },
+      { kind: 'code', url: 'https://github.com/RAYAXss/quiz-maker' },
+    ],
+  },
+  {
+    id: 'cutclips',
+    domains: [{ category: 'dev', specialties: ['automation'] }],
+    techStack: ['Python', 'HTML', 'CSS'],
+    images: [img('vertical-clips-preview.png')],
+    links: [{ kind: 'code', url: 'https://github.com/RAYAXss/CutClips' }],
+  },
+  {
     id: 'videoloader',
     domains: [{ category: 'dev', specialties: ['desktop'] }],
     techStack: ['Python', 'Tkinter'],
@@ -102,16 +123,6 @@ const base: ProjectBase[] = [
     techStack: ['Python', 'Tkinter'],
     images: [img('disk-analyzer-preview.png')],
     links: [{ kind: 'code', url: 'https://github.com/RAYAXss/disk_analyzer' }],
-  },
-  {
-    id: 'local-watermark',
-    domains: [
-      { category: 'cyber', specialties: ['data-protection'] },
-      { category: 'dev', specialties: ['web'] },
-    ],
-    techStack: ['HTML / CSS / JS', 'pdf-lib'],
-    images: [img('local-watermark.png')],
-    links: [{ kind: 'code', url: 'https://github.com/RAYAXss/local_watermark' }],
   },
   {
     id: 'drawing-overlay',
@@ -166,16 +177,31 @@ const textFR: Record<string, ProjectText> = {
     ],
     context: 'Projet personnel',
   },
-  timeup: {
-    title: "Time's Up",
-    summary: "Le jeu d'ambiance Time's Up en version web : 2 à 4 équipes, 3 manches, plus de 500 cartes.",
+  blablamime: {
+    title: 'Blablamime',
+    summary: 'Jeu de soirée sur un seul téléphone : 2 à 4 équipes, 3 manches, plus de 800 mots.',
     description:
-      "Adaptation web du jeu de société : les équipes font deviner les mêmes cartes en trois manches (description libre, un seul mot, mime). Pensé pour se jouer à plusieurs autour d'un même téléphone ou ordinateur.",
+      "Les équipes font deviner les mêmes mots en trois manches, avec de moins en moins d'indices : raconter, un seul mot, puis mimer. Une personne tient le téléphone, son équipe cherche.",
     highlights: [
-      'Plus de 500 cartes en 3 niveaux de difficulté, timer de 30, 45 ou 60 s',
-      'Équipes par glisser-déposer, rotation des joueurs par équipe, scores par manche',
-      'Swipe sur mobile, raccourcis clavier, sons Web Audio et fond animé en three.js',
-      'Réglages sauvegardés en local, logique testée avec Vitest',
+      'Plus de 800 mots répartis en 11 thèmes et 3 niveaux de difficulté',
+      'Équipes de tailles libres, modifiables par glisser-déposer ; tours de 30, 45 ou 60 s',
+      "Swipe sur mobile, correction des erreurs en fin de tour, reprise d'une partie interrompue",
+      'Sons synthétisés avec Web Audio et fond animé en three.js',
+      "Aucun compte ni pistage : les données restent sur l'appareil",
+    ],
+    context: 'Projet personnel',
+  },
+  trainup: {
+    title: 'TrainUp',
+    summary: "Entraînement aux certifications IT : ISO 27001, Security+, CISSP, CISM… avec examens blancs chronométrés.",
+    description:
+      "Application web pour préparer 17 certifications, dont 7 en cybersécurité, avec 663 questions originales. Chaque réponse est expliquée, juste ou fausse. Pour ISO 27001, trois examens sont couverts : Foundation, Lead Implementer et Lead Auditor.",
+    highlights: [
+      'Examens blancs chronométrés, avec les questions réparties selon les domaines de chaque certification',
+      'Fiches de révision et vocabulaire anglais / français',
+      'Objectif du jour, série et badges, suivis par Ginger, le chat à lunettes de soleil',
+      'Installable sur mobile et utilisable hors connexion',
+      'Sans compte : les progrès restent dans le navigateur et peuvent être exportés',
     ],
     context: 'Projet personnel',
   },
@@ -328,18 +354,33 @@ const textEN: Record<string, ProjectText> = {
     ],
     context: 'Side project',
   },
-  timeup: {
-    title: "Time's Up",
-    summary: "The Time's Up party game on the web: 2 to 4 teams, 3 rounds, 500+ cards.",
+  blablamime: {
+    title: 'Blablamime',
+    summary: 'Party game on a single phone: 2 to 4 teams, 3 rounds, 800+ words.',
     description:
-      "Web adaptation of the board game: teams make others guess the same cards over three rounds (free description, one word, mime). Built to be played together around a single phone or computer.",
+      'Teams make others guess the same words over three rounds, with fewer and fewer clues: describe, one word only, then mime. One person holds the phone while their team guesses.',
     highlights: [
-      '500+ cards in 3 difficulty levels, 30, 45 or 60 s timer',
-      'Drag-and-drop teams, per-team player rotation, scores per round',
-      'Mobile swipe, keyboard shortcuts, Web Audio sounds and a three.js animated background',
-      'Settings saved locally, game logic tested with Vitest',
+      '800+ words (in French) across 11 themes and 3 difficulty levels',
+      'Teams of any size, edited by drag and drop; 30, 45 or 60 s turns',
+      'Mobile swipe, corrections at the end of each turn, interrupted games can be resumed',
+      'Sounds synthesised with Web Audio and a three.js animated background',
+      'No account or tracking: data stays on the device',
     ],
-    context: 'Side project',
+    context: 'Personal project',
+  },
+  trainup: {
+    title: 'TrainUp',
+    summary: 'Practice for IT certifications: ISO 27001, Security+, CISSP, CISM… with timed mock exams.',
+    description:
+      'A web app to prepare for 17 certifications, 7 of them in cybersecurity, with 663 original questions. Every answer is explained, right or wrong. For ISO 27001, three exams are covered: Foundation, Lead Implementer and Lead Auditor.',
+    highlights: [
+      'Timed mock exams, with questions spread across the domains of each certification',
+      'Revision sheets and English / French vocabulary',
+      'Daily goal, streak and badges, followed by Ginger, the cat in sunglasses',
+      'Installable on mobile and usable offline',
+      'No account: progress stays in the browser and can be exported',
+    ],
+    context: 'Personal project',
   },
   cutclips: {
     title: 'CutClips',

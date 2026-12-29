@@ -203,30 +203,30 @@ const FanCard: React.FC<{
     <motion.div
       className="absolute left-[42%] top-1/2"
       style={{ width, marginLeft: -width / 2, marginTop: -cardHeight(width) / 2, x, y, scale, opacity, zIndex, display }}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0, transition: { duration: 0.2 } }}
     >
-      <button
-        type="button"
-        tabIndex={-1}
-        aria-hidden="true"
-        onClick={(e) => onClick(e.currentTarget)}
-        className={`group block w-full text-left rounded-2xl border bg-surface-2 overflow-hidden transition-[border-color,box-shadow] duration-300 ${
-          isFront
-            ? 'border-accent/60 shadow-[0_30px_70px_-25px_rgba(0,0,0,0.65)]'
-            : 'border-border/10 shadow-[0_12px_30px_-18px_rgba(0,0,0,0.5)] hover:border-accent/40'
-        }`}
-      >
-        <Thumb project={project} className="w-full aspect-[16/10]" />
-        <span className="flex items-center gap-2 h-12 px-4">
-          <span className="flex-1 min-w-0 font-display text-base font-semibold text-content truncate">{project.title}</span>
-          {project.domains.map(({ category }) => {
-            const Icon = categoryIcon[category];
-            return <Icon key={category} style={hueStyle(category)} className="w-4 h-4 shrink-0 text-[rgb(var(--hue))]" />;
-          })}
-        </span>
-      </button>
+      {/* Fondu d'entrée sur un calque à part : sur la carte, il remplacerait l'opacité de la roue et montrerait celles du fond */}
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.2 } }}>
+        <button
+          type="button"
+          tabIndex={-1}
+          aria-hidden="true"
+          onClick={(e) => onClick(e.currentTarget)}
+          className={`group block w-full text-left rounded-2xl border bg-surface-2 overflow-hidden transition-[border-color,box-shadow] duration-300 ${
+            isFront
+              ? 'border-accent/60 shadow-[0_30px_70px_-25px_rgba(0,0,0,0.65)]'
+              : 'border-border/10 shadow-[0_12px_30px_-18px_rgba(0,0,0,0.5)] hover:border-accent/40'
+          }`}
+        >
+          <Thumb project={project} className="w-full aspect-[16/10]" />
+          <span className="flex items-center gap-2 h-12 px-4">
+            <span className="flex-1 min-w-0 font-display text-base font-semibold text-content truncate">{project.title}</span>
+            {project.domains.map(({ category }) => {
+              const Icon = categoryIcon[category];
+              return <Icon key={category} style={hueStyle(category)} className="w-4 h-4 shrink-0 text-[rgb(var(--hue))]" />;
+            })}
+          </span>
+        </button>
+      </motion.div>
     </motion.div>
   );
 };

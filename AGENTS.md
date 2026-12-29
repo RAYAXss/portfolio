@@ -74,6 +74,7 @@ src/
 
 - Le site raconte la génération d'une image : grain qui se débruite au scroll, nœuds et câbles ComfyUI comme fil conducteur, Ondine (Guilty Species) en pièce maîtresse.
 - Le métier affiché est la **GRC** : hero, Compétences, pied de page. Ne pas redéplier le sigle, et rester discret sur les dashboards.
+- Ordre des projets : les projets cyber d'abord (CTF, Root-Me, Password Manager…), puis le reste.
 - Image d'un projet : sur sa carte seulement, pas dans le panneau de détail.
 - Largeur : contenu centré en `max-w-7xl`, même sur grand écran (une version pleine largeur a été essayée puis écartée).
 - Pas de texte qui explique comment utiliser le site (« faites défiler », « choisissez… ») : l'interface doit se comprendre seule.
